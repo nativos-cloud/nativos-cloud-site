@@ -16,3 +16,20 @@ node_modules/
 # Vendored skills — restored via `npx skills experimental_install` from skills-lock.json
 .agents/skills/
 .claude/skills/
+
+# Skills lockfile (local install state)
+skills-lock.json
+
+# Hallmark and Playwright MCP working directories
+.hallmark/
+.playwright-mcp/
+
+# Screenshot and preview artifacts from design/audit sessions
+*.png
+*.jpg
+*.jpeg
+preview-*.html
+logo-options*.html
+
+# Temporary scripts
+scripts/
