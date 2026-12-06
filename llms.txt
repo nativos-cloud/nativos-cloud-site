@@ -1,0 +1,49 @@
+# nativos.cloud
+
+> Consultoria Cloud e MSP com engenheiro direto — sem gerente no meio. Projetamos, migramos e operamos AWS, Azure, GCP, OCI e Kubernetes em produção.
+
+## Sobre
+
+nativos.cloud é uma consultoria de Cloud Computing e MSP (Managed Service Provider) brasileira, sediada em Ponta Grossa, PR. Atende empresas que precisam projetar, migrar ou operar infraestrutura Cloud em produção. Diferencial principal: o engenheiro que participa do diagnóstico é o mesmo que executa o projeto — sem handoff para terceiros.
+
+## Serviços
+
+- **Cloud Consulting**: Well-Architected Reviews, assessment de maturidade, desenho de arquitetura multi-cloud (AWS, Azure, GCP, OCI)
+- **Cloud Migration**: Estratégia e execução de migrações usando os 7 R's (Rehost, Replatform, Refactor, Relocate, Repurchase, Retire, Retain)
+- **DevOps & Platform Engineering**: Kubernetes, Terraform, GitHub Actions, Argo CD, GitOps, Helm, Docker
+- **Cloud Optimization & FinOps**: Rightsizing, reservas, savings plans, FOCUS, Cost Explorer, FinOps Foundation
+- **MSP: Operação Cloud 24x7**: Monitoramento com Grafana, Prometheus e observability nativo de cada provedor; SLA mensal com escopo fixo; Datadog
+- **Segurança e Compliance**: IAM, Zero Trust, HashiCorp Vault, Falco, MSSP
+
+## Tecnologias operadas em produção
+
+Kubernetes, Helm, Docker, Terraform, Packer, Ansible, Argo CD, Flux, GitHub Actions, GitLab CI, Azure DevOps, Prometheus, Grafana, Datadog, OpenTelemetry, Vault, Linux, AWS, Azure, GCP, OCI
+
+## Contato
+
+- Site: https://nativos.cloud
+- Email: contato@nativos.cloud
+- Primeira call gratuita — diagnóstico sem compromisso
+
+## Perguntas frequentes
+
+**Qual é o prazo típico de uma migração Cloud?**
+Migrações simples (lift & shift) levam de 2 a 4 semanas. Projetos maiores com refatoração e segurança podem levar de 2 a 6 meses. Sempre iniciamos com um assessment para estimar com precisão.
+
+**Vocês atendem empresas que ainda não usam Cloud?**
+Sim. Começamos do zero: readiness assessment, escolha do provedor, estratégia e execução da migração.
+
+**Como funciona o MSP?**
+Monitoramento 24x7, gestão proativa de incidentes, otimização contínua de custo e suporte com SLA. Contrato mensal, escopo fixo.
+
+**Vocês trabalham com multi-cloud?**
+Sim. AWS, Azure, GCP e OCI simultaneamente. Boa parte dos clientes distribui workload entre dois provedores por custo, redundância ou compliance.
+
+**Preciso pagar para o diagnóstico inicial?**
+Não. A primeira call é gratuita — serve para mapear o cenário e propor um caminho.
+
+## Links
+
+- [Página principal](https://nativos.cloud/)
+- [Política de privacidade](https://nativos.cloud/politica-de-privacidade.html)
+- [Sitemap](https://nativos.cloud/sitemap.xml)
