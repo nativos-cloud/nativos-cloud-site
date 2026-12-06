@@ -7,8 +7,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EDEAE2" media="(prefers-color-scheme: light)">
-<title>nativos.cloud: consultoria Cloud + MSP</title>
-<meta name="description" content="Consultoria Cloud + MSP. A gente projeta, migra e opera Kubernetes, AWS, Azure, GCP e OCI em produção. Direto com engenheiro.">
+<title>Consultoria Cloud e MSP | AWS, Azure, GCP, Kubernetes | nativos.cloud</title>
+<meta name="description" content="Consultoria Cloud e MSP com engenheiro direto — sem gerente no meio. Projetamos, migramos e operamos AWS, Azure, GCP, OCI e Kubernetes em produção. Primeira call gratuita.">
 <meta name="keywords" content="consultoria Cloud, msp Cloud, kubernetes, devops, finops, terraform, aws, azure, gcp, oci, brasil, ponta grossa">
 <meta name="author" content="nativos.cloud">
 <meta name="robots" content="index, follow">
@@ -19,8 +19,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nativos.cloud/">
-<meta property="og:title" content="nativos.cloud: consultoria Cloud + MSP">
-<meta property="og:description" content="Consultoria Cloud + MSP. A gente projeta, migra e opera Kubernetes, AWS, Azure, GCP e OCI em produção.">
+<meta property="og:title" content="Consultoria Cloud e MSP | AWS, Azure, GCP, Kubernetes | nativos.cloud">
+<meta property="og:description" content="Consultoria Cloud e MSP com engenheiro direto — sem gerente no meio. Projetamos, migramos e operamos AWS, Azure, GCP, OCI e Kubernetes em produção.">
 <meta property="og:image" content="https://nativos.cloud/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta property="og:site_name" content="nativos.cloud">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nativos.cloud: consultoria Cloud + MSP">
+<meta name="twitter:title" content="Consultoria Cloud e MSP | AWS, Azure, GCP, Kubernetes | nativos.cloud">
 <meta name="twitter:description" content="Consultoria + MSP Cloud. A gente projeta, migra e opera. Direto com engenheiro, sem PPT.">
 <meta name="twitter:image" content="https://nativos.cloud/og-image.png">
 
@@ -42,11 +42,17 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   "name": "nativos.cloud",
   "url": "https://nativos.cloud",
-  "logo": "https://nativos.cloud/og-image.png",
-  "description": "Consultoria Cloud e MSP. Projetamos, migramos e operamos Kubernetes e multi-Cloud (AWS, Azure, GCP, OCI) em produção.",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://nativos.cloud/favicon-192x192.png",
+    "width": 192,
+    "height": 192
+  },
+  "image": "https://nativos.cloud/og-image.png",
+  "description": "Consultoria Cloud e MSP. Projetamos, migramos e operamos Kubernetes e multi-Cloud (AWS, Azure, GCP, OCI) em produção. Direto com engenheiro, sem gerente no meio.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Ponta Grossa",
@@ -58,7 +64,60 @@
     "email": "contato@nativos.cloud",
     "contactType": "customer service",
     "availableLanguage": ["Portuguese", "English"]
-  }
+  },
+  "areaServed": "BR",
+  "knowsAbout": ["Cloud Computing", "Kubernetes", "AWS", "Azure", "GCP", "OCI", "DevOps", "FinOps", "Terraform", "Platform Engineering"],
+  "sameAs": [
+    "https://www.linkedin.com/company/nativos-cloud"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é o prazo típico de uma migração Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende da complexidade do ambiente. Migrações simples (lift & shift de workloads menores) levam de 2 a 4 semanas. Projetos maiores com refatoração, segurança e integração podem levar de 2 a 6 meses. Sempre iniciamos com um assessment para estimar com precisão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vocês atendem empresas que ainda não usam Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A gente começa do zero: readiness assessment, escolha do provedor, desenho da estratégia e execução da migração. O processo foi feito pra reduzir risco em cada etapa, não pra empilhar burocracia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o serviço de MSP (managed services)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monitoramento 24x7, gestão proativa de incidentes, otimização contínua de custo e suporte técnico com SLA. Contrato mensal, escopo fixo, então a fatura não te surpreende. A stack é Grafana, Prometheus e o observability nativo de cada Cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vocês trabalham com mais de um provedor Cloud simultaneamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Multi-Cloud é nosso dia a dia, com AWS, Azure, GCP e OCI. Boa parte dos clientes distribui workload entre dois provedores por custo, redundância ou requisito de compliance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso pagar pra saber se faz sentido pra mim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A primeira call serve pra entender o cenário, mapear o que dói e propor um caminho. Nada é cobrado nessa fase."
+      }
+    }
+  ]
 }
 </script>
 
