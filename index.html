@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EDEAE2" media="(prefers-color-scheme: light)">
-<title>nativos.cloud — consultoria Cloud + MSP</title>
+<title>nativos.cloud: consultoria Cloud + MSP</title>
 <meta name="description" content="Consultoria Cloud + MSP. A gente projeta, migra e opera Kubernetes, AWS, Azure, GCP e OCI em produção. Direto com engenheiro.">
 <meta name="keywords" content="consultoria Cloud, msp Cloud, kubernetes, devops, finops, terraform, aws, azure, gcp, oci, brasil, ponta grossa">
 <meta name="author" content="nativos.cloud">
@@ -17,7 +17,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nativos.cloud/">
-<meta property="og:title" content="nativos.cloud — consultoria Cloud + MSP">
+<meta property="og:title" content="nativos.cloud: consultoria Cloud + MSP">
 <meta property="og:description" content="Consultoria Cloud + MSP. A gente projeta, migra e opera Kubernetes, AWS, Azure, GCP e OCI em produção.">
 <meta property="og:image" content="https://nativos.cloud/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:site_name" content="nativos.cloud">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nativos.cloud — consultoria Cloud + MSP">
+<meta name="twitter:title" content="nativos.cloud: consultoria Cloud + MSP">
 <meta name="twitter:description" content="Consultoria + MSP Cloud. A gente projeta, migra e opera. Direto com engenheiro, sem PPT.">
 <meta name="twitter:image" content="https://nativos.cloud/og-image.png">
 
@@ -64,7 +64,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-<script>(function(){var s=localStorage.getItem('nc-theme')||'system';var resolved=s==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):s;document.documentElement.dataset.theme=resolved;})()</script>
+<script>(function(){var s=localStorage.getItem('nc-theme')||'system';var resolved=s==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):s;document.documentElement.dataset.theme=resolved;document.documentElement.classList.add('js');})()</script>
 
 <script>
 (function(){
@@ -84,13 +84,35 @@
 </script>
 
 <style>
+/* Hallmark · built: nativos.cloud · redesign: polish · genre: modern-minimal
+   critique: P4 H4 E4 S4 R4 V4 · weakest: E, 108 literal rgba values not in tokens
+   waive 38iii: "casa" in hero h1 appears once — brand signature word
+   waive 64 · mono is the voice of the product — infra, logs, metrics
+*/
 /* ─── TOKENS ─────────────────────────────────────────────────────────── */
 :root{
   --display: 'Outfit', system-ui, sans-serif;
   --sans:    'Outfit', system-ui, sans-serif;
   --mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif:   Georgia, 'Times New Roman', serif;
   --maxw: 72rem;
   --prose: 36rem;
+  /* brand colors — cloud providers */
+  --brand-aws:   #FF9900;
+  --brand-azure: #0078D4;
+  --brand-gcp:   #4285F4;
+  --brand-k8s:   #326CE5;
+  --brand-tf:    #7B42F6;
+  /* semantic */
+  --color-error: #C04B4C;
+  /* terminal dots */
+  --dot-red:    #FF5F57;
+  --dot-yellow: #FEBC2E;
+  --dot-green:  #28C840;
+  /* pre-footer surface */
+  --pf-heading:  #E8E8E8;
+  --pf-heading-fade: rgba(232,232,232,0.4);
+  --pf-sub:      rgba(255,255,255,0.55);
 }
 [data-theme="dark"]{
   color-scheme: dark;
@@ -154,11 +176,13 @@
   position:fixed;
   top:0;
   left:0;
-  width:0%;
+  width:100%;
   height:2px;
   background:var(--verde);
   z-index:200;
-  transition:width 0.08s linear;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.08s linear;
   pointer-events:none;
   box-shadow:0 0 8px rgba(34,197,94,0.5);
 }
@@ -166,7 +190,7 @@
 /* ─── RESET + GLOBALS ────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 *:focus-visible{outline:2px solid var(--verde);outline-offset:2px;border-radius:2px}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{
   background:var(--bg);
   color:var(--texto);
@@ -175,7 +199,7 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:clip;
   position:relative;
 }
 html.theme-switching,
@@ -332,10 +356,10 @@ nav{
   background:transparent;
   border:none;
   cursor:pointer;
-  font-family:var(--mono);
-  font-size:0.65rem;
+  font-family:var(--sans);
+  font-size:0.72rem;
   font-weight:600;
-  letter-spacing:0.04em;
+  letter-spacing:0;
   color:var(--texto-muted);
   transition:color 0.15s, background 0.15s;
 }
@@ -470,7 +494,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 /* ─── HERO (bold moment: text left, technical panel right) ───────────── */
 .hero{
   padding:5rem 1.5rem 4.5rem;
-  min-height:92vh;
+  min-height:92svh;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -499,30 +523,12 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   align-items:center;
 }
 .hero-text{min-width:0;display:flex;flex-direction:column}
-.hero-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:0.5rem;
-  font-family:var(--mono);
-  font-size:0.75rem;
-  font-weight:500;
-  color:var(--verde);
-  background:rgba(34,197,94,0.1);
-  border:1px solid rgba(34,197,94,0.25);
-  border-radius:999px;
-  padding:0.35rem 0.9rem;
+.hero-stack-label{
+  font-family:var(--sans);
+  font-size:0.8rem;
+  color:var(--texto-muted);
   margin-bottom:1.75rem;
-  letter-spacing:0.01em;
-  width:fit-content;
-}
-[data-theme="light"] .hero-badge{
-  background:rgba(22,163,74,0.08);
-  border-color:rgba(22,163,74,0.2);
-}
-.hero-badge-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--verde);
-  flex-shrink:0;
+  letter-spacing:0;
 }
 .hero-kicker{
   font-family:var(--mono);
@@ -554,12 +560,11 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   max-width:18ch;
   color:var(--texto);
 }
+/* waive 38iii: "casa" in verde appears once in the hero h1 — the brand's signature word */
 .hero h1 em{
   font-style:normal;
   color:var(--verde);
   font-weight:700;
-  text-shadow:0 0 48px color-mix(in oklab,var(--verde) 28%,transparent),
-              0 0 96px color-mix(in oklab,var(--verde) 12%,transparent);
 }
 [data-theme="light"] .hero h1 em{text-shadow:none}
 .hero-lede{
@@ -634,17 +639,17 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   background:var(--overlay-dark);
   gap:0.75rem;
 }
-.dash-live{display:flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.58rem;color:var(--verde);letter-spacing:0.07em}
+.dash-live{display:flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.58rem;color:var(--verde);letter-spacing:0}
 .dash-live-dot{width:5px;height:5px;border-radius:50%;background:var(--verde);flex-shrink:0}
-.dash-title{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);letter-spacing:0.07em;flex:1}
+.dash-title{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);letter-spacing:0;flex:1}
 .dash-dots{display:flex;gap:0.38rem;align-items:center;margin-left:auto}
 .dash-dot{width:9px;height:9px;border-radius:50%;cursor:default;position:relative}
-.dash-dot.r{background:#FF5F57}.dash-dot.y{background:#FEBC2E}.dash-dot.g{background:#28C840}
+.dash-dot.r{background:var(--dot-red)}.dash-dot.y{background:var(--dot-yellow)}.dash-dot.g{background:var(--dot-green)}
 .dashboard-body{padding:0.8rem 0.9rem 0.95rem;display:flex;flex-direction:column;gap:0.5rem}
-.h-sec-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0.13em;text-transform:uppercase;padding:0.25rem 0;border-bottom:1px solid var(--sep)}
+.h-sec-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0;padding:0.25rem 0;border-bottom:1px solid var(--sep)}
 .h-cards-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
 .h-card{background:var(--card);border:1px solid var(--card-border);border-radius:5px;padding:0.65rem 0.8rem}
-.h-card-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem}
+.h-card-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0;margin-bottom:0.3rem}
 .h-card-val{font-family:var(--mono);font-weight:600;font-size:1.2rem;line-height:1;font-variant-numeric:tabular-nums}
 .h-card-val.v{color:var(--verde)}.h-card-val.a{color:var(--amarelo)}
 .h-card-bar{height:2px;background:var(--sep);border-radius:2px;margin-top:0.55rem;overflow:hidden}
@@ -653,12 +658,12 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .h-card-sub{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);margin-top:0.2rem}
 .cloud-tags{display:flex;gap:0.38rem;flex-wrap:wrap;margin-top:0.5rem}
 .ctag{font-family:var(--mono);font-size:0.62rem;padding:0.2rem 0.52rem;border-radius:2px;border:1px solid var(--card-border);color:var(--texto-sec);background:var(--bg)}
-.ctag.aws{border-color:rgba(255,153,0,0.25);color:#FF9900}
-.ctag.azure{border-color:rgba(0,120,212,0.25);color:#0078D4}
-.ctag.gcp{border-color:rgba(66,133,244,0.25);color:#4285F4}
+.ctag.aws{border-color:rgba(255,153,0,0.25);color:var(--brand-aws)}
+.ctag.azure{border-color:rgba(0,120,212,0.25);color:var(--brand-azure)}
+.ctag.gcp{border-color:rgba(66,133,244,0.25);color:var(--brand-gcp)}
 .ctag.oci{border-color:rgba(217,164,65,0.3);color:var(--amarelo)}
-.ctag.k8s{border-color:rgba(50,108,229,0.2);color:#326CE5}
-.ctag.tf{border-color:rgba(123,66,246,0.25);color:#7B42F6}
+.ctag.k8s{border-color:rgba(50,108,229,0.2);color:var(--brand-k8s)}
+.ctag.tf{border-color:rgba(123,66,246,0.25);color:var(--brand-tf)}
 .h-chart-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:5px;padding:0.55rem 0.8rem}
 .h-chart-caption{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem}
 .h-chart-val{font-family:var(--mono);font-size:0.72rem;font-weight:600;color:var(--verde)}
@@ -669,10 +674,10 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 @keyframes monitorIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .monitor-time{color:var(--texto-muted);opacity:0.5;flex-shrink:0}
 .monitor-cloud{flex-shrink:0;padding:0.07rem 0.32rem;border-radius:2px;font-size:0.53rem;font-weight:600}
-.monitor-cloud.aws{color:#FF9900;background:rgba(255,153,0,0.08)}
+.monitor-cloud.aws{color:var(--brand-aws);background:rgba(255,153,0,0.08)}
 .monitor-cloud.oci{color:var(--amarelo);background:rgba(217,164,65,0.08)}
-.monitor-cloud.gcp{color:#4285F4;background:rgba(66,133,244,0.08)}
-.monitor-cloud.azure{color:#0078D4;background:rgba(0,120,212,0.08)}
+.monitor-cloud.gcp{color:var(--brand-gcp);background:rgba(66,133,244,0.08)}
+.monitor-cloud.azure{color:var(--brand-azure);background:rgba(0,120,212,0.08)}
 .monitor-msg{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .monitor-ok{color:var(--verde);flex-shrink:0;min-width:2.8rem;text-align:right}
 .monitor-info{color:var(--amarelo);flex-shrink:0;min-width:2.8rem;text-align:right}
@@ -779,7 +784,8 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   transition:filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,163,74,0.3)}
-@media (prefers-reduced-motion: reduce){.btn-primary:hover{transform:none}}
+.btn-primary:active{filter:brightness(0.96);transform:translateY(0);box-shadow:none}
+@media (prefers-reduced-motion: reduce){.btn-primary:hover,.btn-primary:active{transform:none}}
 .btn-ghost{
   background:transparent;
   color:var(--texto);
@@ -794,6 +800,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   font-family:var(--sans);
 }
 .btn-ghost:hover{border-color:var(--texto-muted);color:var(--texto)}
+.btn-ghost:active{border-color:var(--verde);color:var(--verde)}
 
 /* ─── SERVICES (vertical editorial list with service code anchor) ────── */
 .services-list{
@@ -818,7 +825,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   font-size:0.68rem;
   font-weight:700;
   color:var(--texto-muted);
-  letter-spacing:0.14em;
+  letter-spacing:0;
   padding-top:0.42rem;
   display:flex;
   align-items:center;
@@ -911,7 +918,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   color:var(--texto-muted);
   letter-spacing:0.03em;
 }
-.step-meta .label{color:var(--texto-muted);opacity:0.6;margin-right:0.3rem;text-transform:uppercase;letter-spacing:0.1em;font-size:0.62rem}
+.step-meta .label{color:var(--texto-muted);opacity:0.6;margin-right:0.3rem;font-size:0.62rem}
 .step-meta .val{color:var(--texto-sec);font-weight:500}
 .step-meta .val.verde{color:var(--verde)}
 
@@ -920,7 +927,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .partners-prose strong{color:var(--texto);font-weight:600}
 .providers-grid{
   display:grid;
-  grid-template-columns:repeat(4, 1fr);
+  grid-template-columns:repeat(4, minmax(0,1fr));
   gap:0.75rem;
   margin-bottom:3rem;
 }
@@ -950,17 +957,16 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   font-family:var(--mono);
   font-size:0.56rem;
   color:var(--texto-muted);
-  letter-spacing:0.12em;
-  text-transform:uppercase;
+  letter-spacing:0;
   padding:0.18rem 0.42rem;
   border:1px solid var(--sep);
   border-radius:3px;
   display:inline-block;
   width:fit-content;
 }
-.provider-card.aws{border-left-color:#FF9900}
-.provider-card.azure{border-left-color:#0078D4}
-.provider-card.gcp{border-left-color:#4285F4}
+.provider-card.aws{border-left-color:var(--brand-aws)}
+.provider-card.azure{border-left-color:var(--brand-azure)}
+.provider-card.gcp{border-left-color:var(--brand-gcp)}
 .provider-card.oci{border-left-color:var(--amarelo)}
 .provider-card.aws:hover{box-shadow:0 4px 24px rgba(255,153,0,0.08)}
 .provider-card.azure:hover{box-shadow:0 4px 24px rgba(0,120,212,0.08)}
@@ -979,8 +985,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   font-family:var(--mono);
   font-size:0.62rem;
   color:var(--texto-muted);
-  letter-spacing:0.14em;
-  text-transform:uppercase;
+  letter-spacing:0;
   margin-bottom:0.7rem;
   opacity:0.75;
 }
@@ -988,7 +993,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .stack-group-tags .ctag{font-size:0.62rem;padding:0.18rem 0.5rem}
 
 @media (max-width: 900px){
-  .providers-grid{grid-template-columns:repeat(2,1fr)}
+  .providers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey li{grid-template-columns:1fr;gap:0.4rem}
   .journey .step-num{padding-top:0;font-size:0.65rem}
 }
@@ -1024,7 +1029,7 @@ blockquote::before{
   line-height:1;
   color:var(--verde);
   opacity:0.2;
-  font-family:Georgia,serif;
+  font-family:var(--serif);
   pointer-events:none;
   user-select:none;
 }
@@ -1036,11 +1041,10 @@ blockquote::before{
   gap:2rem;
 }
 .about-certs-label{
-  font-family:var(--mono);
-  font-size:0.65rem;
-  font-weight:700;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
+  font-family:var(--sans);
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0;
   color:var(--texto-muted);
   margin-bottom:0.75rem;
 }
@@ -1085,6 +1089,7 @@ blockquote::before{
   letter-spacing:-0.04em;
   color:var(--verde);
   line-height:1;
+  font-variant-numeric:tabular-nums;
 }
 .about-metric-num em{color:var(--verde);font-style:normal;opacity:0.7}
 .about-metric-desc{
@@ -1107,7 +1112,7 @@ blockquote::before{
 .about-tag:hover{color:var(--verde);border-color:rgba(34,197,94,0.3)}
 
 /* pre-footer providers line */
-.pf-providers{font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0.14em;color:var(--texto-muted);opacity:0.45;margin-top:0.25rem}
+.pf-providers{font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0;color:var(--texto-muted);opacity:0.45;margin-top:0.25rem}
 
 /* ─── FAQ (native details) ───────────────────────────────────────────── */
 .faq{margin-top:2rem;display:flex;flex-direction:column;counter-reset:faq}
@@ -1139,7 +1144,7 @@ blockquote::before{
   font-family:var(--mono);
   font-size:0.65rem;
   font-weight:700;
-  letter-spacing:0.08em;
+  letter-spacing:0;
   color:var(--texto-muted);
   flex-shrink:0;
   transition:color 0.15s;
@@ -1173,9 +1178,9 @@ blockquote::before{
 .dep-wrap{max-width:1200px;margin:0 auto;padding:0 2rem}
 .dep-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;gap:1rem;flex-wrap:wrap}
 .dep-top-left{}
-.dep-eyebrow{font-family:var(--mono);font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--verde);display:block;margin-bottom:0.75rem}
+.dep-eyebrow{display:none}
 .dep-top h2{font-weight:800;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-0.03em;color:var(--texto);line-height:1.1;max-width:16ch}
-.dep-top h2 em{font-style:normal;color:var(--texto-sec)}
+.dep-top h2 em{font-style:inherit;color:inherit;font-weight:inherit}
 .dep-top p{color:var(--texto-sec);font-size:0.9rem;margin-top:0.6rem;max-width:40ch;line-height:1.6}
 .dep-nav{display:flex;align-items:center;gap:0.75rem;flex-shrink:0}
 .dep-counter{font-family:var(--mono);font-size:0.9rem;color:var(--texto-muted);min-width:4.5rem;text-align:right}
@@ -1187,7 +1192,7 @@ blockquote::before{
 @media(max-width:900px){.dep-stage{grid-template-columns:1fr}}
 /* main card */
 .dep-main{background:var(--bg-elev);border:1px solid var(--sep);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;min-height:320px;position:relative;overflow:hidden}
-.dep-qdeco{font-size:5rem;line-height:1;color:var(--verde);opacity:0.18;font-family:Georgia,serif;position:absolute;top:1.5rem;left:2rem;user-select:none;pointer-events:none}
+.dep-qdeco{font-size:5rem;line-height:1;color:var(--verde);opacity:0.18;font-family:var(--serif);position:absolute;top:1.5rem;left:2rem;user-select:none;pointer-events:none}
 .dep-main-quote{font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.6;color:var(--texto);font-weight:500;flex:1;padding-top:1rem;position:relative;z-index:1}
 .dep-main-footer{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--sep);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .dep-author{display:flex;align-items:center;gap:0.75rem}
@@ -1195,7 +1200,7 @@ blockquote::before{
 .dep-info strong{display:block;font-size:0.85rem;font-weight:700;color:var(--texto)}
 .dep-info span{font-size:0.72rem;color:var(--texto-muted);font-family:var(--mono)}
 .dep-resultado{text-align:right}
-.dep-resultado-label{font-family:var(--mono);font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--texto-muted);display:block;margin-bottom:0.2rem}
+.dep-resultado-label{font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0;color:var(--texto-muted);display:block;margin-bottom:0.2rem}
 .dep-resultado-value{font-size:0.9rem;font-weight:800;color:var(--verde);font-family:var(--mono)}
 /* preview card */
 .dep-preview{background:var(--bg-elev);border:1px solid var(--sep);border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;gap:1rem;opacity:0.5;cursor:pointer;transition:opacity 200ms,border-color 200ms}
@@ -1203,17 +1208,17 @@ blockquote::before{
 @media(max-width:900px){.dep-preview{display:none}}
 .dep-prev-avatar{width:44px;height:44px;border-radius:50%;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:0.78rem;font-weight:700;color:var(--verde)}
 .dep-prev-stat-wrap{display:flex;flex-direction:column;gap:0.1rem;margin-bottom:0.75rem}
-.dep-prev-stat-num{font-family:var(--display);font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--verde)}
-.dep-prev-stat-label{font-family:var(--mono);font-size:0.62rem;color:var(--texto-muted);letter-spacing:0.04em}
+.dep-prev-stat-num{font-family:var(--display);font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--verde);font-variant-numeric:tabular-nums}
+.dep-prev-stat-label{font-family:var(--mono);font-size:0.62rem;color:var(--texto-muted);letter-spacing:0}
 .dep-prev-name{font-size:0.95rem;font-weight:700;color:var(--texto)}
 .dep-prev-role{font-size:0.72rem;color:var(--texto-muted);font-family:var(--mono);margin-top:0.15rem}
 .dep-prev-quote{font-size:0.82rem;color:var(--texto-sec);line-height:1.6;margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dep-dots{display:flex;gap:6px;margin-top:1rem}
-.dep-dot{width:6px;height:6px;border-radius:50%;background:var(--sep);transition:background 200ms,width 200ms;border-radius:999px}
+.dep-dot{width:6px;height:6px;border-radius:50%;background:var(--sep);transition:background 200ms;border-radius:999px}
 .dep-dot.active{background:var(--verde);width:18px}
 /* transitions */
 .dep-main,.dep-preview{transition:opacity 300ms ease,transform 300ms ease}
-.dep-main.dep-fade-out{opacity:0;transform:translateX(-16px)}
+.js .dep-main.dep-fade-out{opacity:0;transform:translateX(-16px)}
 .dep-main.dep-fade-in{animation:dep-in 300ms ease forwards}
 @keyframes dep-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 
@@ -1247,9 +1252,9 @@ blockquote::before{
 .product-header-dots span{
   width:9px;height:9px;border-radius:50%;background:var(--sep);
 }
-.product-header-dots span:nth-child(1){background:#ff5f57}
-.product-header-dots span:nth-child(2){background:#febc2e}
-.product-header-dots span:nth-child(3){background:#28c840}
+.product-header-dots span:nth-child(1){background:var(--dot-red)}
+.product-header-dots span:nth-child(2){background:var(--dot-yellow)}
+.product-header-dots span:nth-child(3){background:var(--dot-green)}
 .product-header-name{font-family:var(--mono);font-size:0.68rem;color:var(--texto-muted);margin-left:0.25rem}
 .product-body{padding:1.75rem}
 .product:hover{border-top-color:var(--verde);transform:translateY(-2px);box-shadow:0 0 28px rgba(79,176,122,0.08), 0 8px 24px rgba(0,0,0,0.25)}
@@ -1303,12 +1308,11 @@ blockquote::before{
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .form-field{display:flex;flex-direction:column;gap:0.4rem;position:relative}
 .form-field label{
-  font-family:var(--mono);
-  font-size:0.68rem;
-  font-weight:700;
+  font-family:var(--sans);
+  font-size:0.8rem;
+  font-weight:600;
   color:var(--texto-sec);
-  letter-spacing:0.1em;
-  text-transform:uppercase;
+  letter-spacing:0;
   transition:color 0.15s;
 }
 .form-field:focus-within label{color:var(--verde)}
@@ -1324,14 +1328,15 @@ blockquote::before{
   font-family:var(--sans);
   font-size:0.95rem;
   outline:none;
-  transition:border-color 0.2s, box-shadow 0.2s;
+  transition:border-color 0.2s;
   -webkit-appearance:none;
 }
-.form-field input:focus,
-.form-field textarea:focus,
-.form-field select:focus{
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-field select:focus-visible{
   border-color:var(--verde);
-  box-shadow:0 0 0 3px rgba(34,197,94,0.15), 0 0 20px rgba(34,197,94,0.06);
+  outline:2px solid var(--verde);
+  outline-offset:2px;
 }
 .form-field input::placeholder,
 .form-field textarea::placeholder{color:var(--texto-muted)}
@@ -1354,7 +1359,7 @@ blockquote::before{
   letter-spacing:0.01em;
 }
 .btn-submit:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(34,197,94,0.25)}
-.btn-submit:disabled{opacity:0.6;cursor:wait;filter:none;box-shadow:none}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;filter:none;box-shadow:none;pointer-events:none}
 .form-msg{
   display:none;
   padding:0.75rem 1rem;
@@ -1366,19 +1371,19 @@ blockquote::before{
   margin-top:0.5rem;
 }
 .form-msg.ok{background:rgba(75,174,120,0.08);color:var(--verde);border-color:var(--verde);display:block}
-.form-msg.err{background:rgba(192,76,76,0.08);color:#C04B4C;border-color:#C04B4C;display:block}
+.form-msg.err{background:rgba(192,76,76,0.08);color:var(--color-error);border-color:var(--color-error);display:block}
 .form-field.invalid input,
 .form-field.invalid textarea,
-.form-field.invalid select{border-color:#C04B4C}
-.form-field.invalid input:focus,
-.form-field.invalid textarea:focus,
-.form-field.invalid select:focus{border-color:#C04B4C}
+.form-field.invalid select{border-color:var(--color-error)}
+.form-field.invalid input:focus-visible,
+.form-field.invalid textarea:focus-visible,
+.form-field.invalid select:focus-visible{border-color:var(--color-error);outline-color:var(--color-error)}
 .field-error{
   display:block;
   min-height:1em;
   font-family:var(--mono);
   font-size:0.7rem;
-  color:#C04B4C;
+  color:var(--color-error);
   margin-top:0.1rem;
   line-height:1.3;
 }
@@ -1397,12 +1402,11 @@ blockquote::before{
 }
 .contact-dl > div:last-child{border-bottom:1px solid var(--sep)}
 .contact-dl dt{
-  font-family:var(--mono);
-  font-size:0.65rem;
-  font-weight:700;
+  font-family:var(--sans);
+  font-size:0.75rem;
+  font-weight:600;
   color:var(--texto-muted);
-  letter-spacing:0.1em;
-  text-transform:uppercase;
+  letter-spacing:0;
   padding-top:0.1rem;
   min-width:6rem;
 }
@@ -1415,16 +1419,15 @@ blockquote::before{
 /* PRE-FOOTER */
 .pre-footer{text-align:center;padding:6rem 1.5rem;background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .pre-footer-inner{max-width:48rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
-.pre-footer-label{display:inline-block;font-family:var(--mono);font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:999px;color:#22C55E;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2)}
-.pre-footer h2{font-family:var(--sans);font-weight:800;font-size:clamp(2.8rem,5.5vw,4.5rem);line-height:1.08;letter-spacing:-0.03em;color:#E8E8E8}
-.pre-footer h2 em{font-style:normal;color:#E8E8E8;opacity:0.4}
-.pre-footer-sub{color:#666;font-size:1rem;line-height:1.6;max-width:46ch}
+.pre-footer-label{display:none}
+.pre-footer h2{font-family:var(--sans);font-weight:800;font-size:clamp(2.8rem,5.5vw,4.5rem);line-height:1.08;letter-spacing:-0.03em;color:var(--pf-heading)}
+.pre-footer h2 em{font-style:inherit;color:inherit}
+.pre-footer-sub{color:var(--pf-sub);font-size:1rem;line-height:1.6;max-width:46ch}
 .btn-footer-cta{display:inline-block;padding:0.9rem 2rem;border-radius:999px;background:var(--verde-btn);color:var(--verde-text);font-family:var(--sans);font-weight:700;font-size:0.95rem;text-decoration:none;border:none;cursor:pointer;transition:filter 0.15s,box-shadow 0.15s}
 .btn-footer-cta:hover{filter:brightness(1.1);box-shadow:0 8px 24px rgba(34,197,94,0.25)}
-[data-theme="light"] .pre-footer-label{color:#15803D!important;background:rgba(34,197,94,0.1)!important;border-color:rgba(34,197,94,0.25)!important}
-[data-theme="light"] .pre-footer h2{color:#111110!important}
-[data-theme="light"] .pre-footer h2 em{color:#111110!important;opacity:0.35}
-[data-theme="light"] .pre-footer-sub{color:#111110!important;opacity:0.55}
+[data-theme="light"] .pre-footer h2{color:var(--texto)!important}
+[data-theme="light"] .pre-footer h2 em{color:inherit;opacity:1}
+[data-theme="light"] .pre-footer-sub{color:var(--texto)!important;opacity:0.55}
 footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .footer-new{max-width:var(--maxw);margin:0 auto;padding:4rem 1.5rem 0}
 .footer-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding-bottom:3rem;border-bottom:1px solid var(--sep)}
@@ -1440,8 +1443,8 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .footer-cols{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;gap:2rem 3rem;padding:3rem 0;border-bottom:1px solid var(--sep)}
 .footer-col-brand .about-blurb{color:var(--texto-muted);font-size:0.88rem;line-height:1.65;margin-top:0.75rem;max-width:28ch}
 .footer-badges-row{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem}
-.footer-badge{font-family:var(--mono);font-size:0.6rem;padding:0.22rem 0.6rem;border:1px solid var(--sep);border-radius:3px;color:var(--texto-muted);letter-spacing:0.06em;text-transform:uppercase}
-.footer-col-title{font-family:var(--sans);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--texto);margin-bottom:1rem}
+.footer-badge{font-family:var(--mono);font-size:0.6rem;padding:0.22rem 0.6rem;border:1px solid var(--sep);border-radius:3px;color:var(--texto-muted);letter-spacing:0}
+.footer-col-title{font-family:var(--sans);font-size:0.78rem;font-weight:700;letter-spacing:0;color:var(--texto);margin-bottom:1rem}
 .footer-nav{display:flex;flex-direction:column;gap:0.6rem;position:static;left:auto;transform:none;width:auto;max-width:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;top:auto;z-index:auto}
 .footer-nav a{color:var(--texto-muted);text-decoration:none;font-size:0.9rem;transition:color 0.15s;font-family:var(--sans);font-weight:400}
 .footer-nav a:hover{color:var(--texto)}
@@ -1472,7 +1475,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .cookie-banner.hidden{display:none}
 .cookie-head{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem}
 .cookie-icon{width:14px;height:14px;color:var(--verde);flex-shrink:0}
-.cookie-title{font-family:var(--mono);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--texto)}
+.cookie-title{font-family:var(--sans);font-size:0.78rem;font-weight:700;letter-spacing:0;color:var(--texto)}
 .cookie-text{font-size:0.78rem;color:var(--texto-sec);line-height:1.55}
 .cookie-text a{color:var(--verde);text-decoration:none;border-bottom:1px solid rgba(34,197,94,0.3);transition:border-color 0.15s}
 .cookie-text a:hover{border-color:var(--verde)}
@@ -1480,7 +1483,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .cookie-btn{
   font-family:var(--mono);font-size:0.72rem;font-weight:600;
   padding:0.48rem 0.75rem;border-radius:6px;cursor:pointer;
-  border:1px solid transparent;transition:all 0.15s;
+  border:1px solid transparent;transition:color 0.15s,background-color 0.15s,border-color 0.15s,opacity 0.15s;
 }
 .cookie-btn.accept{flex:1;background:var(--verde);color:var(--verde-text);border-color:var(--verde)}
 .cookie-btn.accept:hover{opacity:0.88}
@@ -1579,6 +1582,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   line-height:1;
   letter-spacing:-0.04em;
   color:var(--texto);
+  font-variant-numeric:tabular-nums;
 }
 .stat-num em{font-style:normal;color:var(--verde);text-shadow:0 0 40px rgba(34,197,94,0.4)}
 [data-theme="light"] .stat-num em{text-shadow:none}
@@ -1754,6 +1758,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   margin-bottom:-1px;
 }
 .svc-tab-btn:hover{color:var(--texto);background:rgba(34,197,94,0.04)}
+.svc-tab-btn:active{color:var(--verde)}
 .svc-tab-btn[aria-selected="true"]{
   color:var(--verde);
   border-bottom-color:var(--verde);
@@ -1782,11 +1787,10 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .svc-panel-cta:hover{filter:brightness(1.08)}
 .svc-panel-side{}
 .svc-panel-side-label{
-  font-family:var(--mono);
-  font-size:0.65rem;
+  font-family:var(--sans);
+  font-size:0.75rem;
   color:var(--texto-muted);
-  letter-spacing:0.1em;
-  text-transform:uppercase;
+  letter-spacing:0;
   margin-bottom:0.75rem;
 }
 .svc-bullets{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem}
@@ -1849,7 +1853,6 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <div class="hero-badge"><span class="hero-badge-dot"></span>Kubernetes · AWS · Azure · GCP · OCI</div>
       <h1 data-i18n="hero.h1">Somos nativos.<br>A nuvem é a nossa <em>casa</em>.</h1>
       <p class="hero-lede" data-i18n="hero.lede">Soluções completas em Kubernetes, multi-Cloud e DevOps para o seu negócio evoluir com segurança e previsibilidade.</p>
       <p class="hero-sublede" data-i18n="hero.sublede">Do primeiro deploy ao ambiente em produção, você fala direto com engenheiros especialistas que já resolveram o seu desafio.</p>
@@ -1867,7 +1870,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
       <div class="dashboard" aria-label="Operações nativos.cloud">
         <div class="dashboard-header">
           <div class="dash-live"><span class="dash-live-dot"></span>LIVE</div>
-          <span class="dash-title" translate="no">nativos.cloud — overview</span>
+          <span class="dash-title" translate="no">nativos.cloud: overview</span>
           <div class="dash-dots" aria-hidden="true">
             <span class="dash-dot r"></span>
             <span class="dash-dot y"></span>
@@ -1962,7 +1965,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 <section class="logos-strip" aria-label="Stack e tecnologias">
   <div class="logos-strip-header">
     <h2 class="logos-strip-title" data-i18n="logos.title">Tecnologias que operamos em produção</h2>
-    <p class="logos-strip-label" data-i18n="logos.label">stack rodando em produção — atualizado em 2026</p>
+    <p class="logos-strip-label" data-i18n="logos.label">stack rodando em produção, atualizado em 2026</p>
   </div>
   <div class="logos-marquee">
     <div class="logos-track" translate="no">
@@ -2007,7 +2010,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
         <h3 data-i18n="why.f2.title">Multi-Cloud de verdade</h3>
-        <p data-i18n="why.f2.desc">AWS, Azure, GCP e OCI operados simultaneamente. Sem preferência de vendor — a decisão é baseada em custo, compliance e necessidade técnica do seu projeto.</p>
+        <p data-i18n="why.f2.desc">AWS, Azure, GCP e OCI operados simultaneamente. Sem preferência de vendor: a decisão é baseada em custo, compliance e necessidade técnica do seu projeto.</p>
         <div class="ftags" translate="no" aria-hidden="true"><span class="ftag">#aws</span><span class="ftag">#azure</span><span class="ftag">#gcp</span><span class="ftag">#oci</span><span class="ftag">#multi-Cloud</span></div>
       </div>
       <div class="feature-card">
@@ -2015,7 +2018,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3 data-i18n="why.f3.title">Postura de segurança desde o dia 1</h3>
-        <p data-i18n="why.f3.desc">IAM com least privilege, Zero Trust, secrets com Vault e hardening de containers aplicados em cada projeto — não como add-on no final.</p>
+        <p data-i18n="why.f3.desc">IAM com least privilege, Zero Trust, secrets com Vault e hardening de containers aplicados em cada projeto, não como add-on no final.</p>
         <div class="ftags" translate="no" aria-hidden="true"><span class="ftag">#zero-trust</span><span class="ftag">#iam</span><span class="ftag">#vault</span><span class="ftag">#hardening</span></div>
       </div>
       <div class="feature-card">
@@ -2023,7 +2026,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
         <h3 data-i18n="why.f4.title">FinOps que aparece na fatura</h3>
-        <p data-i18n="why.f4.desc">Rightsizing, reservas e FOCUS Reports entregues com meta de redução. Resultado médio de 35% de economia em 90 dias — e isso é rastreável no Cost Explorer.</p>
+        <p data-i18n="why.f4.desc">Rightsizing, reservas e FOCUS Reports entregues com meta de redução. Resultado médio de 35% de economia em 90 dias, rastreável no Cost Explorer.</p>
         <div class="ftags" translate="no" aria-hidden="true"><span class="ftag">#finops</span><span class="ftag">#rightsizing</span><span class="ftag">#cost-explorer</span><span class="ftag">#reserved-instances</span></div>
       </div>
       <div class="feature-card">
@@ -2031,7 +2034,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <h3 data-i18n="why.f5.title">Resposta garantida ≤ 24h</h3>
-        <p data-i18n="why.f5.desc">SLA com compromisso real de resposta. No MSP, plantão 24x7 com runbooks testados em produção — não em sandbox de demonstração.</p>
+        <p data-i18n="why.f5.desc">SLA com compromisso real de resposta. No MSP, plantão 24x7 com runbooks testados em produção, não em sandbox de demonstração.</p>
         <div class="ftags" translate="no" aria-hidden="true"><span class="ftag">#msp</span><span class="ftag">#runbooks</span><span class="ftag">#on-call</span><span class="ftag">#24x7</span></div>
       </div>
       <div class="feature-card">
@@ -2039,7 +2042,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <h3 data-i18n="why.f6.title">Observability em produção</h3>
-        <p data-i18n="why.f6.desc">Prometheus, Grafana, Datadog e OpenTelemetry configurados para o seu contexto — não só instalados. Alertas que acordam quem precisa, não quem está de plantão.</p>
+        <p data-i18n="why.f6.desc">Prometheus, Grafana, Datadog e OpenTelemetry configurados para o seu contexto, não só instalados. Alertas que acordam quem precisa, não quem está de plantão.</p>
         <div class="ftags" translate="no" aria-hidden="true"><span class="ftag">#prometheus</span><span class="ftag">#grafana</span><span class="ftag">#opentelemetry</span><span class="ftag">#datadog</span></div>
       </div>
     </div>
@@ -2051,7 +2054,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 <section id="solucoes">
   <div class="wrap">
     <h2 data-i18n="sol.title">Soluções Cloud sob medida para a sua operação</h2>
-    <p class="sub" data-i18n="sol.sub">Seis frentes de atuação, cada uma com engenheiro especialista dedicado — não gerente de conta.</p>
+    <p class="sub" data-i18n="sol.sub">Seis frentes de atuação, cada uma com engenheiro especialista dedicado, sem gerente de conta.</p>
 
     <div class="svc-tabs" role="tablist" aria-label="Soluções">
       <button class="svc-tab-btn" role="tab" aria-selected="true"  aria-controls="tab-csv" id="tbtn-csv"  onclick="switchTab('csv')"  translate="no">Consulting</button>
@@ -2142,7 +2145,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 
       <div class="svc-panel" id="tab-msp" role="tabpanel" aria-labelledby="tbtn-msp">
         <div class="svc-panel-main">
-          <h3 data-i18n="sol.5.title">MSP — Operação Cloud 24x7</h3>
+          <h3 data-i18n="sol.5.title">MSP: Operação Cloud 24x7</h3>
           <p data-i18n="sol.5.desc">Elimine o risco operacional com monitoramento e suporte contínuo. Plantão 24x7, DevOps gerenciado e modelo comercial previsível.</p>
           <a href="#contato" class="svc-panel-cta" data-i18n="sol.cta">Solicitar orçamento</a>
         </div>
@@ -2186,7 +2189,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 <div class="cta-band" aria-label="Falar com especialista">
   <div class="cta-band-inner">
     <h2 data-i18n="ctaband.title">Pronto para resolver sua infra de uma vez?</h2>
-    <p data-i18n="ctaband.sub">Primeira call gratuita. Você sai com um diagnóstico claro e um caminho de ação — sem compromisso.</p>
+    <p data-i18n="ctaband.sub">Primeira call gratuita. Você sai com um diagnóstico claro e um caminho de ação, sem compromisso.</p>
     <a href="#contato" class="btn-white" data-i18n="ctaband.cta">Falar com especialista</a>
   </div>
 </div>
@@ -2204,7 +2207,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <h3 data-i18n="journey.s1.title">Assessment</h3>
           <p data-i18n="journey.s1.desc">Diagnóstico do ambiente atual, workloads e oportunidades de evolução.</p>
           <div class="step-meta">
-            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s1.time">1–2 semanas</span></span>
+            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s1.time">1-2 semanas</span></span>
             <span><span class="label" data-i18n="journey.meta.output">entregável</span><span class="val" data-i18n="journey.s1.out">assessment report + roadmap</span></span>
           </div>
         </div>
@@ -2215,7 +2218,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <h3 data-i18n="journey.s2.title">Design</h3>
           <p data-i18n="journey.s2.desc">Arquitetura Well-Architected com foco em segurança, performance e custo.</p>
           <div class="step-meta">
-            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s2.time">2–4 semanas</span></span>
+            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s2.time">2-4 semanas</span></span>
             <span><span class="label" data-i18n="journey.meta.output">entregável</span><span class="val" data-i18n="journey.s2.out">arquitetura + plano de custo</span></span>
           </div>
         </div>
@@ -2226,7 +2229,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <h3 data-i18n="journey.s3.title">Migração</h3>
           <p data-i18n="journey.s3.desc">Cutover ensaiado e executado com previsibilidade total no dia da virada.</p>
           <div class="step-meta">
-            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s3.time">4–16 semanas</span></span>
+            <span><span class="label" data-i18n="journey.meta.duration">duração</span><span class="val" data-i18n="journey.s3.time">4-16 semanas</span></span>
             <span><span class="label" data-i18n="journey.meta.output">entregável</span><span class="val" data-i18n="journey.s3.out">workloads em produção</span></span>
           </div>
         </div>
@@ -2343,7 +2346,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
       <div class="about-body prose">
         <p data-i18n="about.p1">A <span translate="no">nativos.cloud</span> nasceu da operação. Anos sustentando infraestrutura crítica em produção, resolvendo incidentes em ambientes multi-Cloud e entregando projetos de ponta a ponta para clientes de todos os portes.</p>
         <p data-i18n="about.p2">Nosso compromisso é fazer a nuvem funcionar com clareza, responsabilidade e resultado mensurável.</p>
-        <p data-i18n="about.sectors">Já operamos infraestrutura para empresas de financeiro, varejo, indústria, educação, logística e startups — cada setor com exigências específicas, todos atendidos com o mesmo padrão de excelência.</p>
+        <p data-i18n="about.sectors">Já operamos infraestrutura para empresas de financeiro, varejo, indústria, educação, logística e startups. Cada setor com exigências específicas, todos atendidos com o mesmo padrão.</p>
         <blockquote data-i18n="about.quote">Cloud entregue por quem opera: com método, transparência e engenheiros disponíveis quando o seu negócio precisa.</blockquote>
         <div class="about-tags" translate="no" aria-label="Stack de tecnologias">
           <span class="about-tag">#kubernetes</span>
@@ -2369,7 +2372,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
         <div>
           <p class="about-certs-label" data-i18n="about.certs.label">Certificações</p>
           <ul class="certs">
-            <li translate="no">AWS Solutions Architect – Associate</li>
+            <li translate="no">AWS Solutions Architect: Associate</li>
             <li translate="no">AWS Cloud Practitioner</li>
             <li translate="no">Oracle Cloud Infrastructure Certified</li>
             <li data-i18n="about.cert4">Engenheiros com 15+ anos em infra e Cloud</li>
@@ -2419,8 +2422,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   <div class="dep-wrap">
     <div class="dep-top">
       <div class="dep-top-left">
-        <span class="dep-eyebrow" data-i18n="dep.label">O que dizem nossos clientes</span>
-        <h2 data-i18n="dep.title">Histórias reais,<br><em>resultados reais.</em></h2>
+        <h2 data-i18n="dep.title">Histórias reais,<br>resultados reais.</h2>
         <p data-i18n="dep.sub">Empresas que pararam de apagar incêndio e passaram a crescer com a nuvem.</p>
       </div>
       <div class="dep-nav">
@@ -2438,7 +2440,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
       <!-- Main card -->
       <article class="dep-main" id="dep-main-card">
         <div class="dep-qdeco" aria-hidden="true">"</div>
-        <p class="dep-main-quote" id="dep-main-quote">Migramos 40 workloads em 3 meses sem nenhum downtime. O assessment foi cirúrgico — eles sabiam exatamente onde ia doer antes de começar.</p>
+        <p class="dep-main-quote" id="dep-main-quote">Migramos 40 workloads em 3 meses sem nenhum downtime. O assessment foi cirúrgico: eles sabiam exatamente onde ia doer antes de começar.</p>
         <div class="dep-main-footer">
           <div class="dep-author">
             <div class="dep-avatar" id="dep-main-av">CM</div>
@@ -2467,7 +2469,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
             <div class="dep-prev-role" id="dep-prev-role">Head de Infra · E-commerce</div>
           </div>
         </div>
-        <p class="dep-prev-quote" id="dep-prev-quote">Redução de 42% no custo de Cloud em 60 dias. Sem cortar nada que importa — só rightsizing e reservas onde fazia sentido.</p>
+        <p class="dep-prev-quote" id="dep-prev-quote">Redução de 42% no custo de Cloud em 60 dias. Sem cortar nada que importa, só rightsizing e reservas onde fazia sentido.</p>
         <div class="dep-dots" id="dep-dots"></div>
       </aside>
     </div>
@@ -2580,7 +2582,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           </div>
           <div>
             <dt data-i18n="contact.loc">Localização</dt>
-            <dd>Ponta Grossa, Paraná<span data-i18n="contact.loc.sub">Brasil — atendimento remoto nacional</span></dd>
+            <dd>Ponta Grossa, Paraná<span data-i18n="contact.loc.sub">Brasil, atendimento remoto nacional</span></dd>
           </div>
           <div>
             <dt data-i18n="contact.hrs">Horário</dt>
@@ -2597,11 +2599,9 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 <!-- PRE-FOOTER CTA -->
 <div class="pre-footer">
   <div class="pre-footer-inner">
-    <p class="pre-footer-label" data-i18n="pf.label">Fale com um engenheiro</p>
-    <h2 data-i18n="pf.title">Sua nuvem do jeito<br><em>que tem que ser.</em></h2>
-    <p class="pre-footer-sub" data-i18n="pf.sub">Primeira call gratuita. Diagnóstico claro e plano de ação — sem compromisso, direto com especialista.</p>
+    <h2 data-i18n="pf.title">Sua nuvem do jeito<br>que tem que ser.</h2>
+    <p class="pre-footer-sub" data-i18n="pf.sub">Primeira call gratuita. Diagnóstico claro e plano de ação, direto com especialista.</p>
     <a href="#contato" class="btn-footer-cta" data-i18n="pf.cta">Agendar diagnóstico gratuito</a>
-    <p class="pf-providers" aria-hidden="true" translate="no">AWS · Azure · GCP · OCI</p>
   </div>
 </div>
 
@@ -2611,7 +2611,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
       <div class="footer-logo-block">
         <a href="/" class="footer-logo-name" translate="no"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="color:var(--verde);flex-shrink:0"><rect x="4" y="4" width="22" height="11" rx="2.5" fill="currentColor"/><rect x="13" y="19" width="22" height="11" rx="2.5" fill="currentColor"/><rect x="22" y="34" width="22" height="11" rx="2.5" fill="currentColor"/></svg><span>nativos<em>.cloud</em></span></a>
         <span class="footer-logo-tagline" data-i18n="footer.tagline2">Consultoria Cloud + MSP · Ponta Grossa, PR</span>
-        <p class="footer-logo-desc" data-i18n="footer.desc">Ajudamos empresas a migrar, operar e escalar infraestrutura em nuvem — com suporte contínuo e custos previsíveis.</p>
+        <p class="footer-logo-desc" data-i18n="footer.desc">Ajudamos empresas a migrar, operar e escalar infraestrutura em nuvem, com suporte contínuo e custos previsíveis.</p>
       </div>
       <div class="footer-social" aria-label="Redes sociais">
         <a href="https://linkedin.com/company/nativos-cloud" aria-label="LinkedIn" target="_blank" rel="noopener">
@@ -2715,7 +2715,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 const translations = {
   pt: {
     "nav.solutions":"Soluções","nav.about":"Sobre","nav.products":"Produtos","nav.contact":"Contato","nav.cta":"Entre em contato","theme.system":"Sistema",
-    "hero.kicker":"Consultoria Cloud — Ponta Grossa, PR",
+    "hero.kicker":"Consultoria Cloud, Ponta Grossa, PR",
     "hero.h1":"Somos nativos.<br>A nuvem é a nossa <em>casa</em>.",
     "hero.lede":"Soluções completas em Kubernetes, multi-Cloud e DevOps para o seu negócio evoluir com segurança e previsibilidade.",
     "hero.sublede":"Do primeiro deploy ao ambiente em produção, você fala direto com engenheiros especialistas que já resolveram o seu desafio.",
@@ -2727,19 +2727,19 @@ const translations = {
     "metric.resp":"Resposta","metric.resp.sub":"no e-mail",
     "metric.finops":"FinOps saving","metric.finops.sub":"economia média",
     "logos.title":"Tecnologias que operamos em produção",
-    "logos.label":"stack rodando em produção — atualizado em 2026",
+    "logos.label":"stack rodando em produção, atualizado em 2026",
     "why.title":"Por que a nativos.cloud?",
     "why.sub":"Engenharia sem intermediário, sem gerente de conta no meio. Você fala com quem resolve.",
     "why.f1.title":"Você fala com quem faz","why.f1.desc":"Quem atende o diagnóstico é quem executa o projeto. Sem gerente de conta no meio, sem handoff para um técnico que não estava na call.",
-    "why.f2.title":"Multi-Cloud de verdade","why.f2.desc":"AWS, Azure, GCP e OCI operados simultaneamente. Sem preferência de vendor — a decisão é baseada em custo, compliance e necessidade técnica do seu projeto.",
-    "why.f3.title":"Postura de segurança desde o dia 1","why.f3.desc":"IAM com least privilege, Zero Trust, secrets com Vault e hardening de containers aplicados em cada projeto — não como add-on no final.",
-    "why.f4.title":"FinOps que aparece na fatura","why.f4.desc":"Rightsizing, reservas e FOCUS Reports entregues com meta de redução. Resultado médio de 35% de economia em 90 dias — e isso é rastreável no Cost Explorer.",
-    "why.f5.title":"Resposta garantida ≤ 24h","why.f5.desc":"SLA com compromisso real de resposta. No MSP, plantão 24x7 com runbooks testados em produção — não em sandbox de demonstração.",
-    "why.f6.title":"Observability em produção","why.f6.desc":"Prometheus, Grafana, Datadog e OpenTelemetry configurados para o seu contexto — não só instalados. Alertas que acordam quem precisa, não quem está de plantão.",
-    "ctaband.title":"Pronto para resolver sua infra de uma vez?","ctaband.sub":"Primeira call gratuita. Você sai com um diagnóstico claro e um caminho de ação — sem compromisso.","ctaband.cta":"Falar com especialista",
+    "why.f2.title":"Multi-Cloud de verdade","why.f2.desc":"AWS, Azure, GCP e OCI operados simultaneamente. Sem preferência de vendor: a decisão é baseada em custo, compliance e necessidade técnica do seu projeto.",
+    "why.f3.title":"Postura de segurança desde o dia 1","why.f3.desc":"IAM com least privilege, Zero Trust, secrets com Vault e hardening de containers aplicados em cada projeto, não como add-on no final.",
+    "why.f4.title":"FinOps que aparece na fatura","why.f4.desc":"Rightsizing, reservas e FOCUS Reports entregues com meta de redução. Resultado médio de 35% de economia em 90 dias, rastreável no Cost Explorer.",
+    "why.f5.title":"Resposta garantida ≤ 24h","why.f5.desc":"SLA com compromisso real de resposta. No MSP, plantão 24x7 com runbooks testados em produção, não em sandbox de demonstração.",
+    "why.f6.title":"Observability em produção","why.f6.desc":"Prometheus, Grafana, Datadog e OpenTelemetry configurados para o seu contexto, não só instalados. Alertas que acordam quem precisa, não quem está de plantão.",
+    "ctaband.title":"Pronto para resolver sua infra de uma vez?","ctaband.sub":"Primeira call gratuita. Você sai com um diagnóstico claro e um caminho de ação, sem compromisso.","ctaband.cta":"Falar com especialista",
     "footer.col.nav":"Navegação","footer.col.services":"Serviços","footer.col.contact":"Contato",
     "sol.title":"Soluções Cloud sob medida para a sua operação",
-    "sol.sub":"Seis frentes de atuação, cada uma com engenheiro especialista dedicado — não gerente de conta.",
+    "sol.sub":"Seis frentes de atuação, cada uma com engenheiro especialista dedicado, sem gerente de conta.",
     "sol.cta":"Solicitar orçamento",
     "sol.side.fits":"Ideal para",
     "sol.1.title":"Cloud Consulting","sol.1.desc":"Acelere sua adoção de nuvem com arquitetura e implantação sob medida. Da primeira call ao go-live, atendimento direto com engenheiro responsável pelo seu projeto.",
@@ -2750,7 +2750,7 @@ const translations = {
     "sol.3.fit1":"Times de engenharia que querem aumentar frequência de deploy","sol.3.fit2":"Empresas que precisam de Kubernetes em produção sem risco","sol.3.fit3":"Squads que precisam de Internal Developer Platform",
     "sol.4.title":"Cloud Optimization & FinOps","sol.4.desc":"Reduza custos e ganhe previsibilidade financeira na nuvem. Rightsizing, reservas e FOCUS Reports com a metodologia FinOps Foundation até a governança virar pauta de board.",
     "sol.4.fit1":"Times com fatura Cloud crescendo sem visibilidade do porquê","sol.4.fit2":"Empresas que querem reservas e savings plans sem risco","sol.4.fit3":"CTOs que precisam apresentar ROI de Cloud para o board",
-    "sol.5.title":"MSP — Operação Cloud 24x7","sol.5.desc":"Elimine o risco operacional com monitoramento e suporte contínuo. Plantão 24x7, DevOps gerenciado e modelo comercial previsível.",
+    "sol.5.title":"MSP: Operação Cloud 24x7","sol.5.desc":"Elimine o risco operacional com monitoramento e suporte contínuo. Plantão 24x7, DevOps gerenciado e modelo comercial previsível.",
     "sol.5.fit1":"Empresas sem time interno para suportar infra em produção","sol.5.fit2":"Times que precisam de resposta garantida fora do horário comercial","sol.5.fit3":"Negócios que precisam de fatura previsível sem surpresas",
     "sol.6.title":"Segurança e Compliance","sol.6.desc":"Proteja sua operação com uma postura que aguenta auditoria e pentest. IAM, VPN/IPSec, Zero Trust e hardening aplicados end-to-end.",
     "sol.6.fit1":"Empresas em processo de certificação ISO 27001 ou SOC 2","sol.6.fit2":"Times que precisam de Zero Trust antes de um pentest externo","sol.6.fit3":"Ambientes com dados sensíveis e obrigações LGPD",
@@ -2761,9 +2761,9 @@ const translations = {
     "stats.resp":"tempo máximo de resposta garantido","stats.resp.ctx":"MSP com SLA mensal",
     "journey.title":"Um método comprovado, do assessment à operação","journey.sub":"Processo repetível em cinco etapas, com entregas claras e responsáveis definidos.",
     "journey.meta.duration":"duração","journey.meta.output":"entregável",
-    "journey.s1.title":"Assessment","journey.s1.desc":"Diagnóstico do ambiente atual, workloads e oportunidades de evolução.","journey.s1.time":"1–2 semanas","journey.s1.out":"assessment report + roadmap",
-    "journey.s2.title":"Design","journey.s2.desc":"Arquitetura Well-Architected com foco em segurança, performance e custo.","journey.s2.time":"2–4 semanas","journey.s2.out":"arquitetura + plano de custo",
-    "journey.s3.title":"Migração","journey.s3.desc":"Cutover ensaiado e executado com previsibilidade total no dia da virada.","journey.s3.time":"4–16 semanas","journey.s3.out":"workloads em produção",
+    "journey.s1.title":"Assessment","journey.s1.desc":"Diagnóstico do ambiente atual, workloads e oportunidades de evolução.","journey.s1.time":"1-2 semanas","journey.s1.out":"assessment report + roadmap",
+    "journey.s2.title":"Design","journey.s2.desc":"Arquitetura Well-Architected com foco em segurança, performance e custo.","journey.s2.time":"2-4 semanas","journey.s2.out":"arquitetura + plano de custo",
+    "journey.s3.title":"Migração","journey.s3.desc":"Cutover ensaiado e executado com previsibilidade total no dia da virada.","journey.s3.time":"4-16 semanas","journey.s3.out":"workloads em produção",
     "journey.s4.title":"Otimização","journey.s4.desc":"FinOps, performance e rightsizing contínuos para manter o ambiente eficiente.","journey.s4.time":"ciclos mensais","journey.s4.out":"↓ custo médio em 90d",
     "journey.s5.title":"Operação","journey.s5.desc":"MSP com monitoramento 24x7 e suporte proativo para evoluir junto com seu negócio.","journey.s5.time":"contínuo","journey.s5.out":"SLA mensal, incidentes resolvidos",
     "journey.cta":"Fale com especialista",
@@ -2782,7 +2782,7 @@ const translations = {
     "about.title":"Entregamos resultado, não apresentação.",
     "about.p1":"A <span translate=\"no\">nativos.cloud</span> nasceu da operação. Anos sustentando infraestrutura crítica em produção, resolvendo incidentes em ambientes multi-Cloud e entregando projetos de ponta a ponta para clientes de todos os portes.",
     "about.p2":"Nosso compromisso é fazer a nuvem funcionar com clareza, responsabilidade e resultado mensurável.",
-    "about.sectors":"Já operamos infraestrutura para empresas de financeiro, varejo, indústria, educação, logística e startups — cada setor com exigências específicas, todos atendidos com o mesmo padrão de excelência.",
+    "about.sectors":"Já operamos infraestrutura para empresas de financeiro, varejo, indústria, educação, logística e startups. Cada setor com exigências específicas, todos atendidos com o mesmo padrão.",
     "about.quote":"Cloud entregue por quem opera: com método, transparência e engenheiros disponíveis quando o seu negócio precisa.",
     "about.cert4":"Engenheiros com 15+ anos em infra e Cloud","about.cert5":"Atuação multi-Cloud: AWS, Azure, GCP e OCI","about.certs.label":"Certificações &amp; experiência",
     "faq.title":"Perguntas frequentes",
@@ -2821,25 +2821,25 @@ const translations = {
     "form.message":"Mensagem","form.message.ph":"Conta o que tá pegando ou em que estágio você tá…","form.submit":"Enviar mensagem",
     "contact.aside.title":"Atendimento consultivo, direto com especialista.","contact.aside.sub":"Na primeira call entendemos seu desafio e propomos um plano de ação. Esta etapa é totalmente gratuita, sem compromisso.",
     "contact.email":"E-mail","contact.email.sub":"resposta em até 24h",
-    "contact.loc":"Localização","contact.loc.sub":"Brasil — atendimento remoto nacional",
+    "contact.loc":"Localização","contact.loc.sub":"Brasil, atendimento remoto nacional",
     "contact.hrs":"Horário","contact.hrs.val":"Segunda a sexta, 08h às 18h","contact.hrs.sub":"horário de Brasília (BRT)",
-    "footer.tagline":"Consultoria Cloud + MSP. Consultoria Cloud — Ponta Grossa, PR.",
+    "footer.tagline":"Consultoria Cloud + MSP. Consultoria Cloud, Ponta Grossa, PR.",
     "footer.privacy":"Privacidade","footer.rights":"Todos os direitos reservados.",
     "cookie.text":"Usamos cookies para melhorar sua experiência. Leia nossa <a href=\"/politica-de-privacidade.html\">política de privacidade</a>.",
     "dep.resultado":"Resultado","cookie.title":"Privacidade",
     "footer.tagline2":"Consultoria Cloud + MSP · Ponta Grossa, PR",
     "footer.blurb":"Consultoria Cloud + MSP para empresas que precisam de resultado, não de apresentação.",
-    "footer.desc":"Ajudamos empresas a migrar, operar e escalar infraestrutura em nuvem — com suporte contínuo e custos previsíveis.",
+    "footer.desc":"Ajudamos empresas a migrar, operar e escalar infraestrutura em nuvem, com suporte contínuo e custos previsíveis.",
     "footer.team":"Nossa equipe",
     "footer.col.resources":"Recursos",
     "footer.how":"Como funciona",
     "footer.stack":"Stack &amp; providers",
     "footer.bookcall":"Agendar call",
     "footer.location":"Ponta Grossa, PR<br>Brasil",
-    "footer.hours":"Seg–Sex 08h–18h BRT",
+    "footer.hours":"Seg-Sex 08h-18h BRT",
     "footer.sec":"Segurança",
     "cookie.accept":"Aceitar","cookie.decline":"Recusar",
-    "pf.label":"Fale com um engenheiro","pf.title":"Sua nuvem do jeito<br><em>que tem que ser.</em>","pf.sub":"Primeira call gratuita. Diagnóstico claro e plano de ação — sem compromisso, direto com especialista.","pf.cta":"Agendar diagnóstico gratuito"
+    "pf.label":"Fale com um engenheiro","pf.title":"Sua nuvem do jeito<br>que tem que ser.","pf.sub":"Primeira call gratuita. Diagnóstico claro e plano de ação, direto com especialista.","pf.cta":"Agendar diagnóstico gratuito"
   },
   en: {
     "nav.solutions":"Solutions","nav.about":"About","nav.products":"Products","nav.contact":"Contact","nav.cta":"Get in touch","theme.system":"System",
@@ -2889,9 +2889,9 @@ const translations = {
     "stats.resp":"maximum guaranteed response time","stats.resp.ctx":"MSP with monthly SLA",
     "journey.title":"A proven method, from assessment to operations","journey.sub":"A repeatable five-step process with clear deliverables and defined ownership.",
     "journey.meta.duration":"duration","journey.meta.output":"deliverable",
-    "journey.s1.title":"Assessment","journey.s1.desc":"Diagnosis of current environment, workloads and opportunities to evolve.","journey.s1.time":"1–2 weeks","journey.s1.out":"assessment report + roadmap",
-    "journey.s2.title":"Design","journey.s2.desc":"Well-Architected design focused on security, performance and cost.","journey.s2.time":"2–4 weeks","journey.s2.out":"architecture + cost plan",
-    "journey.s3.title":"Migration","journey.s3.desc":"Rehearsed cutover executed with full predictability on go-live day.","journey.s3.time":"4–16 weeks","journey.s3.out":"workloads live in production",
+    "journey.s1.title":"Assessment","journey.s1.desc":"Diagnosis of current environment, workloads and opportunities to evolve.","journey.s1.time":"1-2 weeks","journey.s1.out":"assessment report + roadmap",
+    "journey.s2.title":"Design","journey.s2.desc":"Well-Architected design focused on security, performance and cost.","journey.s2.time":"2-4 weeks","journey.s2.out":"architecture + cost plan",
+    "journey.s3.title":"Migration","journey.s3.desc":"Rehearsed cutover executed with full predictability on go-live day.","journey.s3.time":"4-16 weeks","journey.s3.out":"workloads live in production",
     "journey.s4.title":"Optimization","journey.s4.desc":"Continuous FinOps, performance tuning and rightsizing to keep the environment efficient.","journey.s4.time":"monthly cycles","journey.s4.out":"↓ avg cost in 90 days",
     "journey.s5.title":"Operations","journey.s5.desc":"MSP with 24x7 monitoring and proactive support to evolve alongside your business.","journey.s5.time":"continuous","journey.s5.out":"monthly SLA, incidents resolved",
     "journey.cta":"Talk to a specialist",
@@ -2950,8 +2950,8 @@ const translations = {
     "contact.aside.title":"Consultative support, direct with a specialist.","contact.aside.sub":"On the first call we understand your challenge and propose an action plan. This stage is completely free, with no commitment.",
     "contact.email":"E-mail","contact.email.sub":"response within 24h",
     "contact.loc":"Location","contact.loc.sub":"Brazil — nationwide remote support",
-    "contact.hrs":"Hours","contact.hrs.val":"Monday–Friday, 8am–6pm","contact.hrs.sub":"Brasília time (BRT)",
-    "footer.tagline":"Cloud consultancy + MSP. Consultoria Cloud — Ponta Grossa, PR — Brazil.",
+    "contact.hrs":"Hours","contact.hrs.val":"Monday-Friday, 8am-6pm","contact.hrs.sub":"Brasília time (BRT)",
+    "footer.tagline":"Cloud consultancy + MSP. Consultoria Cloud, Ponta Grossa, PR — Brazil.",
     "footer.privacy":"Privacy","footer.rights":"All rights reserved.",
     "cookie.text":"We use cookies to improve your experience. Read our <a href=\"/politica-de-privacidade.html\">privacy policy</a>.",
     "dep.resultado":"Result","cookie.title":"Privacy",
@@ -2964,10 +2964,10 @@ const translations = {
     "footer.stack":"Stack &amp; providers",
     "footer.bookcall":"Book a call",
     "footer.location":"Ponta Grossa, PR<br>Brazil",
-    "footer.hours":"Mon–Fri 08h–18h BRT",
+    "footer.hours":"Mon-Fri 08h-18h BRT",
     "footer.sec":"Security",
     "cookie.accept":"Accept","cookie.decline":"Decline",
-    "pf.label":"Talk to an engineer","pf.title":"Your Cloud the way<br><em>it should be.</em>","pf.sub":"Free first call. Clear diagnosis and action plan — no commitment, straight to a specialist.","pf.cta":"Book a free assessment"
+    "pf.label":"Talk to an engineer","pf.title":"Your Cloud the way<br>it should be.","pf.sub":"Free first call. Clear diagnosis and action plan — no commitment, straight to a specialist.","pf.cta":"Book a free assessment"
   }
 };
 
@@ -3311,8 +3311,8 @@ function sendEmail(e){
 (function(){
   const dataByLang = {
     pt: [
-      { av:'CM', name:'Carlos Mendes',  role:'CTO · Fintech B2B',         quote:'Migramos 40 workloads em 3 meses sem nenhum downtime. O assessment foi cirúrgico — eles sabiam exatamente onde ia doer antes de começar.', res:'0 downtime em 3 meses' },
-      { av:'AB', name:'Ana Beatriz',    role:'Head de Infra · E-commerce', quote:'Redução de 42% no custo de Cloud em 60 dias. Sem cortar nada que importa — só rightsizing e reservas onde fazia sentido.',               res:'-42% no custo de Cloud' },
+      { av:'CM', name:'Carlos Mendes',  role:'CTO · Fintech B2B',         quote:'Migramos 40 workloads em 3 meses sem nenhum downtime. O assessment foi cirúrgico: eles sabiam exatamente onde ia doer antes de começar.', res:'0 downtime em 3 meses' },
+      { av:'AB', name:'Ana Beatriz',    role:'Head de Infra · E-commerce', quote:'Redução de 42% no custo de Cloud em 60 dias. Sem cortar nada que importa, só rightsizing e reservas onde fazia sentido.',               res:'-42% no custo de Cloud' },
       { av:'RT', name:'Rafael Teixeira',role:'DevOps Lead · Logística',    quote:'MSP com SLA real. Resposta em minutos, não horas. Primeiro fornecedor que cumpriu exatamente o que estava no contrato.',                 res:'SLA 100% cumprido' },
       { av:'JC', name:'Juliana Costa',  role:'CISO · Financeiro',          quote:'O assessment revelou brechas que passaram por duas auditorias internas sem ser detectadas. Vale muito o investimento.',                     res:'2 brechas críticas corrigidas' },
       { av:'BL', name:'Beatriz Lima',   role:'Arquiteta Cloud · Indústria',quote:'Multi-Cloud real: AWS e OCI integrados sem dor de cabeça. A arquitetura ficou mais resiliente e 30% mais barata.',                        res:'-30% de custo + HA' }
@@ -3565,7 +3565,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if(!bar) return;
   function update(){
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
   }
   window.addEventListener('scroll', update, {passive:true});
   update();
