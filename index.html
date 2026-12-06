@@ -108,10 +108,6 @@
   --brand-tf:    #7B42F6;
   /* semantic */
   --color-error: #C04B4C;
-  /* terminal dots */
-  --dot-red:    #FF5F57;
-  --dot-yellow: #FEBC2E;
-  --dot-green:  #28C840;
   /* pre-footer surface */
   --pf-heading:  #E8E8E8;
   --pf-heading-fade: rgba(232,232,232,0.4);
@@ -578,13 +574,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   font-weight:500;
   max-width:38rem;
 }
-.hero-sublede{
-  color:var(--texto-sec);
-  font-size:0.95rem;
-  line-height:1.6;
-  margin-bottom:1.75rem;
-  max-width:34rem;
-}
+.hero-sublede{display:none}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.25rem}
 .hero-cta .btn-primary{padding:1rem 2rem;font-size:1rem;font-weight:700;border-radius:8px}
 .hero-cta .btn-ghost{padding:0.95rem 1.75rem;font-size:1rem;border-radius:8px}
@@ -642,14 +632,16 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   background:var(--overlay-dark);
   gap:0.75rem;
 }
-.dash-live{display:flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.58rem;color:var(--verde);letter-spacing:0}
+.dash-live{display:flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.58rem;color:var(--verde);letter-spacing:0;flex-shrink:0}
 .dash-live-dot{width:5px;height:5px;border-radius:50%;background:var(--verde);flex-shrink:0}
-.dash-title{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);letter-spacing:0;flex:1}
-.dash-dots{display:flex;gap:0.38rem;align-items:center;margin-left:auto}
-.dash-dot{width:9px;height:9px;border-radius:50%;cursor:default;position:relative}
-.dash-dot.r{background:var(--dot-red)}.dash-dot.y{background:var(--dot-yellow)}.dash-dot.g{background:var(--dot-green)}
+.dash-path{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);letter-spacing:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-path-sep{opacity:0.35;padding:0 0.3em}
+.dash-stats{display:flex;gap:0.6rem;align-items:center;flex-shrink:0}
+.dash-stat{font-family:var(--mono);font-size:0.58rem;color:var(--texto-muted);white-space:nowrap}
+.dash-stat strong{color:var(--texto-sec);font-weight:600}
 .dashboard-body{padding:0.8rem 0.9rem 0.95rem;display:flex;flex-direction:column;gap:0.5rem}
-.h-sec-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0;padding:0.25rem 0;border-bottom:1px solid var(--sep)}
+.h-sec-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0;padding:0.6rem 0 0.3rem;border-top:1px solid var(--sep);margin-top:0.25rem}
+.h-sec-label:first-child{border-top:none;padding-top:0;margin-top:0}
 .h-cards-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
 .h-card{background:var(--card);border:1px solid var(--card-border);border-radius:5px;padding:0.65rem 0.8rem}
 .h-card-label{font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);letter-spacing:0;margin-bottom:0.3rem}
@@ -671,7 +663,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .h-chart-caption{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem}
 .h-chart-val{font-family:var(--mono);font-size:0.72rem;font-weight:600;color:var(--verde)}
 .h-chart-sub{font-family:var(--mono);font-size:0.55rem;color:var(--texto-muted)}
-.h-monitor{display:flex;flex-direction:column;gap:0.22rem;background:var(--bg);border:1px solid var(--card-border);border-radius:4px;padding:0.6rem 0.75rem;overflow:hidden}
+.h-monitor{display:flex;flex-direction:column;gap:0.28rem;background:var(--bg);border:1px solid var(--card-border);border-radius:4px;padding:0.75rem;overflow:hidden;min-height:9rem}
 .monitor-line{display:flex;align-items:center;gap:0.45rem;font-family:var(--mono);font-size:0.56rem;color:var(--texto-muted);min-width:0}
 .monitor-line.new{animation:monitorIn 0.35s ease}
 @keyframes monitorIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
@@ -685,6 +677,8 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .monitor-ok{color:var(--verde);flex-shrink:0;min-width:2.8rem;text-align:right}
 .monitor-info{color:var(--amarelo);flex-shrink:0;min-width:2.8rem;text-align:right}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:0.5}}
+.dash-live-dot{animation:livePulse 2s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){
   .dash-live-dot{animation:none}
   .monitor-line.new{animation:none}
@@ -776,34 +770,39 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .btn-primary{
   background:var(--verde-btn);
   color:var(--verde-text);
-  padding:0.75rem 1.4rem;
-  border-radius:7px;
+  padding:0.875rem 1.875rem;
+  border-radius:6px;
   text-decoration:none;
-  font-weight:600;
-  font-size:0.9rem;
+  font-weight:700;
+  font-size:0.9375rem;
+  letter-spacing:-0.01em;
   border:0;
   cursor:pointer;
   font-family:var(--sans);
   transition:filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,163,74,0.3)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 28px rgba(22,163,74,0.35)}
 .btn-primary:active{filter:brightness(0.96);transform:translateY(0);box-shadow:none}
+.btn-primary:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.btn-primary:hover,.btn-primary:active{transform:none}}
 .btn-ghost{
   background:transparent;
   color:var(--texto);
-  padding:0.72rem 1.3rem;
-  border-radius:4px;
+  padding:0.85rem 1.75rem;
+  border-radius:6px;
   border:1px solid var(--border);
   text-decoration:none;
-  font-weight:500;
-  font-size:0.9rem;
+  font-weight:600;
+  font-size:0.9375rem;
+  letter-spacing:-0.01em;
   cursor:pointer;
-  transition:border-color 0.15s, color 0.15s;
+  transition:border-color 0.15s, color 0.15s, background 0.15s;
   font-family:var(--sans);
 }
-.btn-ghost:hover{border-color:var(--texto-muted);color:var(--texto)}
+.btn-ghost:hover{border-color:var(--texto-muted);background:rgba(255,255,255,0.03)}
+[data-theme="light"] .btn-ghost:hover{background:rgba(0,0,0,0.03);border-color:var(--texto-muted)}
 .btn-ghost:active{border-color:var(--verde);color:var(--verde)}
+.btn-ghost:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 
 /* ─── SERVICES (vertical editorial list with service code anchor) ────── */
 .services-list{
@@ -852,19 +851,22 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
   display:inline-flex;
   align-items:center;
   gap:0.5rem;
-  font-family:var(--mono);
-  font-size:0.78rem;
+  font-family:var(--sans);
+  font-size:0.9rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
   color:var(--verde);
   text-decoration:none;
-  padding:0.65rem 1.1rem;
-  border:1px solid var(--verde);
-  border-radius:4px;
+  padding:0.8rem 1.5rem;
+  border:1.5px solid var(--verde);
+  border-radius:6px;
   background:transparent;
-  transition:background 0.15s, color 0.15s;
+  transition:background 0.15s, color 0.15s, box-shadow 0.15s;
 }
-.svc-end-cta::before{content:"$";opacity:0.6;font-weight:400}
-.svc-end-cta:hover{background:var(--verde);color:var(--verde-text)}
-.svc-end-cta:hover::before{opacity:1;color:var(--verde-text)}
+.svc-end-cta::before{content:"$";font-family:var(--mono);font-size:0.72rem;opacity:0.55;font-weight:400;line-height:1}
+.svc-end-cta:hover{background:var(--verde);color:var(--verde-text);box-shadow:0 6px 20px rgba(22,163,74,0.25)}
+.svc-end-cta:hover::before{opacity:0.8;color:var(--verde-text)}
+.svc-end-cta:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 
 /* ─── JOURNEY (vertical timeline) ────────────────────────────────────── */
 .journey-wrap{background:var(--bg-elev);border-top:1px solid var(--sep);border-bottom:1px solid var(--sep)}
@@ -889,7 +891,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .journey li:last-child{border-bottom:0}
 .journey .step-num{
   font-family:var(--mono);
-  font-size:clamp(2.5rem,3.5vw,3.5rem);
+  font-size:1.75rem;
   font-weight:800;
   color:rgba(255,255,255,0.12);
   letter-spacing:-0.04em;
@@ -971,10 +973,10 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 .provider-card.azure{border-left-color:var(--brand-azure)}
 .provider-card.gcp{border-left-color:var(--brand-gcp)}
 .provider-card.oci{border-left-color:var(--amarelo)}
-.provider-card.aws:hover{box-shadow:0 4px 24px rgba(255,153,0,0.08)}
-.provider-card.azure:hover{box-shadow:0 4px 24px rgba(0,120,212,0.08)}
-.provider-card.gcp:hover{box-shadow:0 4px 24px rgba(66,133,244,0.08)}
-.provider-card.oci:hover{box-shadow:0 4px 24px rgba(217,164,65,0.08)}
+.provider-card.aws:hover{box-shadow:0 4px 24px rgba(255,153,0,0.18)}
+.provider-card.azure:hover{box-shadow:0 4px 24px rgba(0,120,212,0.18)}
+.provider-card.gcp:hover{box-shadow:0 4px 24px rgba(66,133,244,0.18)}
+.provider-card.oci:hover{box-shadow:0 4px 24px rgba(217,164,65,0.18)}
 
 .stack-groups{
   display:grid;
@@ -998,7 +1000,7 @@ h3{font-family:var(--display);font-size:1rem;font-weight:600;line-height:1.3}
 @media (max-width: 900px){
   .providers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey li{grid-template-columns:1fr;gap:0.4rem}
-  .journey .step-num{padding-top:0;font-size:0.65rem}
+  .journey .step-num{padding-top:0;font-size:1.75rem}
 }
 
 /* ─── ABOUT ──────────────────────────────────────────────────────────── */
@@ -1023,19 +1025,7 @@ blockquote{
   letter-spacing:-0.025em;
   position:relative;
 }
-blockquote::before{
-  content:"\201C";
-  position:absolute;
-  top:-0.5rem;
-  left:1.75rem;
-  font-size:4rem;
-  line-height:1;
-  color:var(--verde);
-  opacity:0.2;
-  font-family:var(--serif);
-  pointer-events:none;
-  user-select:none;
-}
+blockquote::before{display:none}
 .about-sidebar{
   position:sticky;
   top:5rem;
@@ -1118,63 +1108,110 @@ blockquote::before{
 .pf-providers{font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0;color:var(--texto-muted);opacity:0.45;margin-top:0.25rem}
 
 /* ─── FAQ (native details) ───────────────────────────────────────────── */
-.faq{margin-top:2rem;display:flex;flex-direction:column;counter-reset:faq}
+#faq{padding:5rem 0}
+#faq .wrap > h2{
+  font-size:clamp(1.9rem,3.5vw,2.75rem);
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1.1;
+  color:var(--texto);
+  overflow-wrap:break-word;
+  min-width:0;
+}
+.faq-lead{
+  margin-top:0.75rem;
+  color:var(--texto-sec);
+  font-size:0.95rem;
+  line-height:1.65;
+  max-width:52ch;
+}
+.faq{
+  margin-top:3rem;
+  display:flex;
+  flex-direction:column;
+  counter-reset:faq;
+  border-top:1px solid var(--sep);
+}
 .faq details{
   border-bottom:1px solid var(--sep);
   border-left:2px solid transparent;
   padding-left:1.5rem;
-  transition:border-left-color 0.2s;
+  transition:border-left-color 0.25s ease, background 0.25s ease;
 }
-.faq details:first-child{border-top:1px solid var(--sep)}
-.faq details[open]{border-left-color:var(--verde)}
+.faq details[open]{
+  border-left-color:var(--verde);
+  background:var(--bg-sunk);
+}
 .faq summary{
-  display:flex;
-  align-items:baseline;
-  gap:1.25rem;
-  padding:1.25rem 0;
+  display:grid;
+  grid-template-columns:2.5rem 1fr 1.5rem;
+  align-items:center;
+  padding:1.875rem 0;
   cursor:pointer;
   list-style:none;
-  font-weight:500;
+  font-weight:600;
   color:var(--texto);
-  font-size:1rem;
-  line-height:1.4;
-  transition:color 0.15s;
+  font-size:1.0625rem;
+  line-height:1.5;
+  transition:color 0.2s ease;
   counter-increment:faq;
+  overflow-wrap:break-word;
+  min-width:0;
 }
 .faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:2px}
 .faq summary::before{
   content:counter(faq,decimal-leading-zero);
   font-family:var(--mono);
-  font-size:0.65rem;
+  font-size:0.675rem;
   font-weight:700;
-  letter-spacing:0;
   color:var(--texto-muted);
-  flex-shrink:0;
-  transition:color 0.15s;
-  padding-top:0.15em;
+  transition:color 0.2s ease;
+  align-self:center;
 }
 .faq summary::after{
-  content:"+";
-  font-family:var(--mono);
-  color:var(--texto-muted);
-  font-size:1.3rem;
-  line-height:1;
-  flex-shrink:0;
-  margin-left:auto;
-  transition:color 0.2s;
+  content:"";
+  display:block;
+  width:0.45rem;
+  height:0.45rem;
+  border-right:1.5px solid var(--texto-muted);
+  border-bottom:1.5px solid var(--texto-muted);
+  transform:rotate(45deg);
+  justify-self:end;
+  align-self:center;
+  margin-bottom:0.15rem;
+  transition:transform 0.25s ease, border-color 0.2s ease;
 }
 .faq details[open] summary{color:var(--verde)}
 .faq details[open] summary::before{color:var(--verde)}
-.faq details[open] summary::after{content:"−";color:var(--verde)}
+.faq details[open] summary::after{
+  transform:rotate(-135deg);
+  margin-bottom:-0.15rem;
+  border-color:var(--verde);
+}
 .faq .faq-a{
-  padding:0 0 1.5rem 2.6rem;
+  padding:0 0 2rem 2.25rem;
   color:var(--texto-sec);
   line-height:1.75;
-  max-width:var(--prose);
-  font-size:0.95rem;
+  font-size:0.9375rem;
+  overflow:hidden;
+  max-width:68ch;
+}
+@supports (interpolate-size: allow-keywords){
+  .faq .faq-a{
+    interpolate-size:allow-keywords;
+    height:0;
+    transition:height 0.28s ease;
+  }
+  .faq details[open] .faq-a{height:auto}
+  @starting-style{.faq details[open] .faq-a{height:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  .faq .faq-a,.faq details{transition:none}
 }
 .faq summary:hover{color:var(--verde)}
 .faq summary:hover::before{color:var(--verde)}
+.faq summary:hover::after{border-color:var(--verde)}
 
 /* ─── TESTIMONIALS ───────────────────────────────────────────────────── */
 #depoimentos{padding:5rem 0 6rem;background:var(--bg-sunk);border-top:1px solid var(--sep)}
@@ -1195,7 +1232,7 @@ blockquote::before{
 @media(max-width:900px){.dep-stage{grid-template-columns:1fr}}
 /* main card */
 .dep-main{background:var(--bg-elev);border:1px solid var(--sep);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;min-height:320px;position:relative;overflow:hidden}
-.dep-qdeco{font-size:5rem;line-height:1;color:var(--verde);opacity:0.18;font-family:var(--serif);position:absolute;top:1.5rem;left:2rem;user-select:none;pointer-events:none}
+.dep-qdeco{display:none}
 .dep-main-quote{font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.6;color:var(--texto);font-weight:500;flex:1;padding-top:1rem;position:relative;z-index:1}
 .dep-main-footer{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--sep);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .dep-author{display:flex;align-items:center;gap:0.75rem}
@@ -1237,7 +1274,7 @@ blockquote::before{
 .product{
   padding:0;
   border:1px solid var(--border);
-  border-top:2px solid var(--verde);
+  border-top:1px solid var(--border);
   border-radius:6px;
   background:var(--bg);
   overflow:hidden;
@@ -1251,14 +1288,9 @@ blockquote::before{
   background:var(--bg-elev);
   border-bottom:1px solid var(--border);
 }
-.product-header-dots{display:flex;gap:0.3rem}
-.product-header-dots span{
-  width:9px;height:9px;border-radius:50%;background:var(--sep);
-}
-.product-header-dots span:nth-child(1){background:var(--dot-red)}
-.product-header-dots span:nth-child(2){background:var(--dot-yellow)}
-.product-header-dots span:nth-child(3){background:var(--dot-green)}
-.product-header-name{font-family:var(--mono);font-size:0.68rem;color:var(--texto-muted);margin-left:0.25rem}
+.product-header-dots{display:none}
+.product-header::before{content:"$";font-family:var(--mono);font-size:0.68rem;color:var(--verde);opacity:0.7;flex-shrink:0}
+.product-header-name{font-family:var(--mono);font-size:0.68rem;color:var(--texto-muted)}
 .product-body{padding:1.75rem}
 .product:hover{border-top-color:var(--verde);box-shadow:0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2)}
 [data-theme="light"] .product:hover{box-shadow:0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06)}
@@ -1350,7 +1382,7 @@ blockquote::before{
   background:var(--verde-btn);
   color:var(--verde-text);
   padding:0.9rem 2rem;
-  border-radius:999px;
+  border-radius:6px;
   border:0;
   cursor:pointer;
   font-family:var(--sans);
@@ -1358,11 +1390,14 @@ blockquote::before{
   font-size:0.95rem;
   margin-top:0.75rem;
   width:100%;
-  transition:filter 0.15s, box-shadow 0.15s;
-  letter-spacing:0.01em;
+  transition:filter 0.15s, transform 0.15s, box-shadow 0.15s;
+  letter-spacing:-0.01em;
 }
-.btn-submit:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(34,197,94,0.25)}
-.btn-submit:disabled{opacity:0.5;cursor:not-allowed;filter:none;box-shadow:none;pointer-events:none}
+.btn-submit:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 28px rgba(22,163,74,0.35)}
+.btn-submit:active{filter:brightness(0.96);transform:translateY(0);box-shadow:none}
+.btn-submit:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.btn-submit:hover,.btn-submit:active{transform:none}}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;filter:none;box-shadow:none;pointer-events:none;transform:none}
 .form-msg{
   display:none;
   padding:0.75rem 1rem;
@@ -1430,7 +1465,7 @@ blockquote::before{
 .btn-footer-cta:hover{filter:brightness(1.1);box-shadow:0 8px 24px rgba(34,197,94,0.25)}
 [data-theme="light"] .pre-footer h2{color:var(--texto)!important}
 [data-theme="light"] .pre-footer h2 em{color:inherit;opacity:1}
-[data-theme="light"] .pre-footer-sub{color:var(--texto)!important;opacity:0.55}
+[data-theme="light"] .pre-footer-sub{color:var(--texto-sec)}
 footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .footer-new{max-width:var(--maxw);margin:0 auto;padding:4rem 1.5rem 0}
 .footer-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding-bottom:3rem;border-bottom:1px solid var(--sep)}
@@ -1450,7 +1485,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .footer-col-title{font-family:var(--sans);font-size:0.78rem;font-weight:700;letter-spacing:0;color:var(--texto);margin-bottom:1rem}
 .footer-nav{display:flex;flex-direction:column;gap:0.6rem;position:static;left:auto;transform:none;width:auto;max-width:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;top:auto;z-index:auto}
 .footer-nav a{color:var(--texto-muted);text-decoration:none;font-size:0.9rem;transition:color 0.15s;font-family:var(--sans);font-weight:400}
-.footer-nav a:hover{color:var(--texto)}
+.footer-nav a:hover{color:var(--texto);text-decoration:underline;text-underline-offset:3px}
 .footer-bottom-bar{max-width:var(--maxw);margin:0 auto;padding:1.5rem 1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .footer-bottom-bar span,.footer-bottom-bar a{font-family:var(--mono);font-size:0.74rem;color:var(--texto-muted);text-decoration:none}
 .footer-bottom-bar a:hover{color:var(--texto)}
@@ -1580,7 +1615,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 .stat-item:not(:first-child):not(:last-child){padding:0 2rem}
 .stat-num{
   font-family:var(--display);
-  font-size:clamp(3.5rem,6.5vw,5.5rem);
+  font-size:clamp(2.8rem,4.5vw,4rem);
   font-weight:800;
   line-height:1;
   letter-spacing:-0.04em;
@@ -1601,7 +1636,6 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   font-family:var(--mono);
   font-size:0.72rem;
   color:var(--verde);
-  opacity:0.7;
   margin-top:0.2rem;
 }
 @media(max-width:900px){
@@ -1662,15 +1696,12 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   box-shadow:0 8px 32px rgba(0,0,0,0.08), 0 0 0 1px rgba(22,163,74,0.08), 0 -4px 16px rgba(22,163,74,0.1);
 }
 .feature-icon{
-  width:40px;height:40px;
+  width:24px;height:24px;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(34,197,94,0.1);
-  border-radius:8px;
   color:var(--verde);
   flex-shrink:0;
 }
-[data-theme="light"] .feature-icon{background:rgba(22,163,74,0.08)}
-.feature-icon svg{width:20px;height:20px}
+.feature-icon svg{width:24px;height:24px}
 .feature-card h3{
   font-size:1.05rem;font-weight:700;
   letter-spacing:-0.02em;line-height:1.3;
@@ -1691,7 +1722,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
     var(--bg-sunk);
   border-top:1px solid rgba(34,197,94,0.3);
   border-bottom:1px solid rgba(34,197,94,0.3);
-  padding:7rem 1.5rem;
+  padding:5rem 1.5rem;
   text-align:center;
 }
 [data-theme="light"] .cta-band{
@@ -1725,6 +1756,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   border-radius:8px;
   font-weight:700;
   font-size:1rem;
+  letter-spacing:-0.01em;
   font-family:var(--sans);
   text-decoration:none;
   border:0;
@@ -1732,8 +1764,10 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   transition:filter 0.15s, transform 0.15s, box-shadow 0.15s;
   display:inline-block;
 }
-.btn-white:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,163,74,0.3)}
-@media (prefers-reduced-motion: reduce){.btn-white:hover{transform:none}}
+.btn-white:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 28px rgba(22,163,74,0.35)}
+.btn-white:active{filter:brightness(0.96);transform:translateY(0);box-shadow:none}
+.btn-white:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.btn-white:hover,.btn-white:active{transform:none}}
 
 /* ─── SERVICES TABS ──────────────────────────────────────────────────── */
 .svc-tabs{
@@ -1762,6 +1796,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 }
 .svc-tab-btn:hover{color:var(--texto);background:rgba(34,197,94,0.04)}
 .svc-tab-btn:active{color:var(--verde)}
+.svc-tab-btn:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
 .svc-tab-btn[aria-selected="true"]{
   color:var(--verde);
   border-bottom-color:var(--verde);
@@ -1778,16 +1813,20 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
   align-items:center;
   gap:0.5rem;
   font-family:var(--sans);
-  font-size:0.88rem;
-  font-weight:600;
+  font-size:0.9rem;
+  font-weight:700;
+  letter-spacing:-0.01em;
   color:var(--verde-text);
   background:var(--verde-btn);
-  padding:0.65rem 1.25rem;
-  border-radius:5px;
+  padding:0.7rem 1.375rem;
+  border-radius:6px;
   text-decoration:none;
-  transition:filter 0.15s;
+  transition:filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.svc-panel-cta:hover{filter:brightness(1.08)}
+.svc-panel-cta:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,163,74,0.3)}
+.svc-panel-cta:active{filter:brightness(0.96);transform:translateY(0);box-shadow:none}
+.svc-panel-cta:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.svc-panel-cta:hover,.svc-panel-cta:active{transform:none}}
 .svc-panel-side{}
 .svc-panel-side-label{
   font-family:var(--sans);
@@ -1873,11 +1912,10 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
       <div class="dashboard" aria-label="Operações nativos.cloud">
         <div class="dashboard-header">
           <div class="dash-live"><span class="dash-live-dot"></span>LIVE</div>
-          <span class="dash-title" translate="no">nativos.cloud: overview</span>
-          <div class="dash-dots" aria-hidden="true">
-            <span class="dash-dot r"></span>
-            <span class="dash-dot y"></span>
-            <span class="dash-dot g"></span>
+          <span class="dash-path" translate="no">aws://prod<span class="dash-path-sep">/</span>k8s-cluster<span class="dash-path-sep">/</span>overview</span>
+          <div class="dash-stats" aria-hidden="true">
+            <span class="dash-stat"><strong>3</strong> clouds</span>
+            <span class="dash-stat"><strong>24</strong> nodes</span>
           </div>
         </div>
         <div class="dashboard-body">
@@ -1897,35 +1935,6 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
               <span class="h-chart-val"><span class="dash-live-dot" style="display:inline-block;vertical-align:middle;margin-right:4px"></span>active</span>
             </div>
             <canvas id="sys-monitor" style="width:100%;height:32px;display:block"></canvas>
-          </div>
-          <div class="h-sec-label" data-i18n="hero.metricsLabel">// Métricas</div>
-          <div class="h-cards-row">
-            <div class="h-card">
-              <div class="h-card-label" data-i18n="metric.exp">Experiência</div>
-              <div class="h-card-val v">15+</div>
-              <div class="h-card-sub" data-i18n="metric.exp.sub">anos engenheiros</div>
-              <div class="h-card-bar"><div class="h-bar-fill" style="width:100%"></div></div>
-            </div>
-            <div class="h-card">
-              <div class="h-card-label" data-i18n="metric.clouds">Clouds</div>
-              <div class="h-card-val a">4</div>
-              <div class="h-card-sub" data-i18n="metric.clouds.sub">provedores</div>
-              <div class="h-card-bar"><div class="h-bar-fill a" style="width:100%"></div></div>
-            </div>
-          </div>
-          <div class="h-cards-row">
-            <div class="h-card">
-              <div class="h-card-label" data-i18n="metric.resp">Resposta</div>
-              <div class="h-card-val v">≤ 24h</div>
-              <div class="h-card-sub" data-i18n="metric.resp.sub">no e-mail</div>
-              <div class="h-card-bar"><div class="h-bar-fill" style="width:92%"></div></div>
-            </div>
-            <div class="h-card">
-              <div class="h-card-label" data-i18n="metric.finops">FinOps saving</div>
-              <div class="h-card-val v">↓35%</div>
-              <div class="h-card-sub" data-i18n="metric.finops.sub">economia média</div>
-              <div class="h-card-bar"><div class="h-bar-fill" style="width:70%"></div></div>
-            </div>
           </div>
           <div class="h-sec-label">// Live Monitor</div>
           <div class="h-monitor" id="live-monitor" aria-hidden="true"></div>
@@ -2389,9 +2398,10 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
 </div>
 
 <!-- FAQ -->
-<section>
+<section id="faq">
   <div class="wrap">
     <h2 data-i18n="faq.title">Perguntas frequentes</h2>
+    <p class="faq-lead" data-i18n="faq.lead">As dúvidas que aparecem em quase toda primeira conversa.</p>
     <div class="faq">
       <details>
         <summary data-i18n="faq.q1">Qual é o prazo típico de uma migração Cloud?</summary>
@@ -2410,7 +2420,7 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
         <div class="faq-a" data-i18n="faq.a4">Sim. Multi-Cloud é nosso dia a dia, com AWS, Azure, GCP e OCI. Boa parte dos clientes distribui workload entre dois provedores por custo, redundância ou requisito de compliance.</div>
       </details>
       <details>
-        <summary data-i18n="faq.q5">A consultoria inicial é gratuita?</summary>
+        <summary data-i18n="faq.q5">Preciso pagar pra saber se faz sentido pra mim?</summary>
         <div class="faq-a" data-i18n="faq.a5">Sim. A primeira call serve pra entender o cenário, mapear o que dói e propor um caminho. Nada é cobrado nessa fase.</div>
       </details>
     </div>
@@ -2793,6 +2803,7 @@ const translations = {
     "about.quote":"Cloud entregue por quem opera: com método, transparência e engenheiros disponíveis quando o seu negócio precisa.",
     "about.cert4":"Engenheiros com 15+ anos em infra e Cloud","about.cert5":"Atuação multi-Cloud: AWS, Azure, GCP e OCI","about.certs.label":"Certificações &amp; experiência",
     "faq.title":"Perguntas frequentes",
+    "faq.lead":"As dúvidas que aparecem em quase toda primeira conversa.",
     "faq.q1":"Qual é o prazo típico de uma migração Cloud?",
     "faq.a1":"Depende da complexidade do ambiente. Migrações simples (lift & shift de workloads menores) levam de 2 a 4 semanas. Projetos maiores com refatoração, segurança e integração podem levar de 2 a 6 meses. Sempre iniciamos com um assessment para estimar com precisão.",
     "faq.q2":"Vocês atendem empresas que ainda não usam Cloud?",
@@ -2801,7 +2812,7 @@ const translations = {
     "faq.a3":"Monitoramento 24x7, gestão proativa de incidentes, otimização contínua de custo e suporte técnico com SLA. Contrato mensal, escopo fixo, então a fatura não te surpreende. A stack é Grafana, Prometheus e o observability nativo de cada Cloud.",
     "faq.q4":"Vocês trabalham com mais de um provedor Cloud simultaneamente?",
     "faq.a4":"Sim. Multi-Cloud é nosso dia a dia, com AWS, Azure, GCP e OCI. Boa parte dos clientes distribui workload entre dois provedores por custo, redundância ou requisito de compliance.",
-    "faq.q5":"A consultoria inicial é gratuita?",
+    "faq.q5":"Preciso pagar pra saber se faz sentido pra mim?",
     "faq.a5":"Sim. A primeira call serve pra entender o cenário, mapear o que dói e propor um caminho. Nada é cobrado nessa fase.",
     "faq.cta":"Ainda tem dúvida? Fale com um especialista",
     "dep.label":"O que dizem nossos clientes","dep.title":"Resultado que aparece na prática","dep.sub":"Empresas que pararam de apagar incêndio e passaram a crescer com a nuvem.",
@@ -2921,6 +2932,7 @@ const translations = {
     "about.quote":"Cloud delivered by operators: with method, transparency and engineers available when your business needs them.",
     "about.cert4":"Engineers with 15+ years in infra and Cloud","about.cert5":"Multi-Cloud expertise: AWS, Azure, GCP and OCI","about.certs.label":"Certifications &amp; experience",
     "faq.title":"Frequently asked questions",
+    "faq.lead":"The questions that come up in almost every first conversation.",
     "faq.q1":"What is the typical timeline for a Cloud migration?",
     "faq.a1":"It depends on the complexity of the environment. Simple migrations (lift & shift of smaller workloads) take 2 to 4 weeks. Larger projects involving refactoring, security and integration can take 2 to 6 months. We always start with an assessment to estimate accurately.",
     "faq.q2":"Do you work with companies that don't use Cloud yet?",
@@ -2929,7 +2941,7 @@ const translations = {
     "faq.a3":"24x7 monitoring, proactive incident management, continuous cost optimization and technical support with an SLA. Monthly contract, fixed scope, so the invoice doesn't surprise you. The stack is Grafana, Prometheus and each Cloud's native observability.",
     "faq.q4":"Do you work with more than one Cloud provider at the same time?",
     "faq.a4":"Yes. Multi-Cloud is our day-to-day, with AWS, Azure, GCP and OCI. Most clients distribute workloads across two providers for cost, redundancy or compliance reasons.",
-    "faq.q5":"Is the initial consulting free?",
+    "faq.q5":"Do I have to pay just to find out if it's a fit?",
     "faq.a5":"Yes. The first call is for us to understand the situation, map what hurts and propose a path. Nothing is charged at that stage.",
     "faq.cta":"Still have questions? Talk to a specialist",
     "dep.label":"What our clients say","dep.title":"Results that show up in practice","dep.sub":"Companies that stopped firefighting and started growing with the Cloud.",
@@ -3529,9 +3541,9 @@ function sendEmail(e){
       '<span class="monitor-msg">' + e.msg + '</span>' +
       (e.ok ? '<span class="monitor-ok">✓ ok</span>' : '<span class="monitor-info">● info</span>');
     el.insertBefore(line, el.firstChild);
-    if(el.children.length > 3) el.removeChild(el.lastChild);
+    if(el.children.length > 5) el.removeChild(el.lastChild);
   }
-  push(); push(); push();
+  push(); push(); push(); push(); push();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced) setInterval(push, 2500);
 })();
