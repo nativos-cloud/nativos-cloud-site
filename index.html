@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EDEAE2" media="(prefers-color-scheme: light)">
 <title>nativos.cloud: consultoria Cloud + MSP</title>
@@ -73,6 +75,7 @@
     obs.disconnect();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    s.crossOrigin = 'anonymous';
     s.onload = function(){ emailjs.init("hqADwFqZvcKKnLcd_"); };
     document.head.appendChild(s);
   }, {rootMargin:'300px'});
@@ -1343,6 +1346,7 @@ blockquote::before{
 .form-field textarea{min-height:130px;resize:vertical;font-family:var(--sans)}
 .form-field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555350' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-position:right 1rem center;background-repeat:no-repeat;background-color:var(--bg);padding-right:2.5rem}
 .form-field select option{background:var(--bg-elev);color:var(--texto)}
+.form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .btn-submit{
   background:var(--verde-btn);
   color:var(--verde-text);
@@ -2569,6 +2573,10 @@ footer{background:var(--bg-sunk);border-top:1px solid var(--sep)}
           <label for="f-message" data-i18n="form.message">Mensagem</label>
           <textarea id="f-message" name="message" data-i18n-placeholder="form.message.ph" placeholder="Conta o que tá pegando ou em que estágio você tá…" required maxlength="2000"></textarea>
         </div>
+        <div class="form-hp" aria-hidden="true">
+          <label for="f-hp">Leave this empty</label>
+          <input type="text" id="f-hp" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="btn-submit" id="btn-submit" data-i18n="form.submit">Enviar mensagem</button>
         <div id="form-msg" class="form-msg" aria-live="polite" role="status"></div>
       </form>
@@ -3145,6 +3153,9 @@ function sendEmail(e){
     .replace(/[\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\u2800]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+  const hp = document.getElementById('f-hp');
+  if(hp && hp.value) return;
 
   const fields = {
     name:    document.getElementById('f-name'),
